@@ -138,7 +138,7 @@ test('lo que dice el lector de pantalla de cada deslizador: su valor y el color 
   assert.equal(valueText('h', 214.4, '#1877F2'), '214 degrees, #1877F2');
 });
 
-test('al cancelar o deshacer, el campo recupera su texto si es el de ese color, y si no, el hex (decisión 118)', () => {
+test('al deshacer con "Revert", el campo recupera su texto si es el de ese color, y si no, el hex (decisiones 118 y 120)', () => {
   // El mismo color escrito de otra forma: vuelve tal cual.
   assert.equal(restoreText('rgb(24, 119, 242)', '#1877F2'), 'rgb(24, 119, 242)');
   assert.equal(restoreText('#1877f2', '#1877F2'), '#1877f2');

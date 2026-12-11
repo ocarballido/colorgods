@@ -84,6 +84,6 @@ export function hueKey(e: Key, h: number): number | null {
 export const valueText = (axis: Axis | 'h', value: number, hex: string) =>
   `${axis === 'h' ? `${Math.round(value)} degrees` : `${Math.round(value * 100)}%`}, ${hex}`;
 
-// Al cancelar un arrastre o con "Revert", el campo vuelve a su texto (rgb(…), #1877f2) si es el de ese color; si no
+// Con "Revert", el campo vuelve a su texto (rgb(…), #1877f2) si es el de ese color; si no
 // (tenía un error), al hex.
 export const restoreText = (text: string, hex: string) => (parseColor(text) === hex ? text : hex);
