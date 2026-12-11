@@ -199,6 +199,7 @@ export default function App() {
                   onBlur={onBlur}
                   result={result}
                   suggested={suggested}
+                  active={tab === 'main'}
                 />
               ),
             },
@@ -212,6 +213,7 @@ export default function App() {
                   onBlur={onRoleBlur}
                   result={result}
                   list={list}
+                  active={tab === 'semantic'}
                 />
               ),
             },

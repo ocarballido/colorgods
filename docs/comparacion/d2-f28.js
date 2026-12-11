@@ -114,8 +114,16 @@ async (page) => {
     await page.locator('#color').fill('#1877F2');
     const eyedropper = (await page.evaluate(() => 'EyeDropper' in window)) ? 1 : 0;
     ok(`${w} cuentagotas solo donde existe`, await page.getByRole('button', { name: 'Pick a color from the screen' }).count(), eyedropper);
+    // Al cambiar de pestaña, el selector se cierra (decisión 124): ida y vuelta con el selector abierto.
+    const tab = (name) => page.getByRole('tab', { name }).click();
+    const pickers = () => page.locator('.picker-area:visible').count();
+    await swatch.click();
+    await tab('Semantic palettes');
+    ok(`${w} pestaña: en la otra no queda ningún selector abierto`, await pickers(), 0);
+    await tab('Main color');
+    ok(`${w} pestaña: al volver, el selector principal está cerrado`, [await swatch.getAttribute('aria-expanded'), await pickers(), await field()], ['false', 0, '#1877F2']);
     // Rol con "Custom color".
-    await page.getByRole('tab', { name: 'Semantic palettes' }).click();
+    await tab('Semantic palettes');
     await page.getByRole('checkbox', { name: 'danger' }).check();
     await page.locator('select').filter({ hasText: 'Custom color' }).first().selectOption({ label: 'Custom color' });
     await page.waitForTimeout(150);
@@ -130,6 +138,10 @@ async (page) => {
     ok(`${w} rol: el clic cambia el color propio`, [r1 !== r0, /^#[0-9A-F]{6}$/.test(r1)], [true, true]);
     await page.keyboard.press('Escape');
     ok(`${w} rol: Escape cierra y foco en su muestra`, [await rswatch.getAttribute('aria-expanded'), await focused()], ['false', 'Color picker for danger']);
+    await rswatch.click();
+    await tab('Main color');
+    await tab('Semantic palettes');
+    ok(`${w} pestaña: al volver, el selector del rol está cerrado y conserva su color`, [await rswatch.getAttribute('aria-expanded'), await pickers(), await roleField.inputValue()], ['false', 0, r1]);
     ok(`${w} sin desplazamiento horizontal`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     ok(`${w} CSP y Trusted Types: 0 infracciones`, await page.evaluate(() => window.__v), []);
     ok(`${w} errores de la app en la consola`, [...errors], []);

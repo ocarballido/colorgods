@@ -32,9 +32,11 @@ type Props = {
   onBlur: (field: Field) => void;
   result: Scales;
   suggested: { curve: string; name: string };
+  // Si su pestaña es la elegida: al cambiar de pestaña, el selector de color se cierra.
+  active: boolean;
 };
 
-export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggested }: Props) {
+export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggested, active }: Props) {
   const [filled, setFilled] = useState('');
   const shown = (field: Field, error: string | null) => (s.touched[field] ? error : null);
   const colorErr = shown('color', colorError(s));
@@ -89,7 +91,10 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
             onBlur={() => onBlur('name')}
           />
         </div>
+        {/* El panel oculto sigue montado (Tabs), así que el selector seguiría abierto al volver a la pestaña: con otra
+            key se vuelve a montar, cerrado, al cambiar de pestaña (una key distinta reinicia el estado, react.dev). */}
         <SwatchPicker
+          key={active ? 'active' : 'hidden'}
           id="color"
           label="Color picker"
           color={s.color}

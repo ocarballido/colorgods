@@ -15,9 +15,11 @@ type Props = {
   onBlur: (role: Role) => void;
   result: Scales;
   list: Notice[];
+  // Si su pestaña es la elegida: al cambiar de pestaña, los selectores de color se cierran.
+  active: boolean;
 };
 
-export function SemanticPanel({ settings: s, dispatch, onBlur, result, list }: Props) {
+export function SemanticPanel({ settings: s, dispatch, onBlur, result, list, active }: Props) {
   // Paleta propuesta de cada rol para "Suggested (…)" (F21, U6): con las elegidas en los demás roles (decisión 47) y
   // sin la suya, que es lo que se usaría al volver a "Suggested".
   const suggested = useMemo(() => {
@@ -92,8 +94,10 @@ export function SemanticPanel({ settings: s, dispatch, onBlur, result, list }: P
                     extraDescribedBy={described}
                   />
                 )}
+                {/* Al cambiar de pestaña se vuelve a montar, cerrado, como en "Your color". */}
                 {custom ? (
                   <SwatchPicker
+                    key={active ? 'active' : 'hidden'}
                     id={`role-${r}-color`}
                     label={`Color picker for ${r}`}
                     color={rs.color}
