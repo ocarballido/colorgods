@@ -76,7 +76,7 @@ El JavaScript no cambia; el CSS sube 1.567 B con gzip por las variables de los t
 
 **Con la página "How it works" (2026-10-14, decisión 108):** el comando lista también los archivos de esa página (`howItWorks-*.js` y `howItWorks-*.css`), que la app no pide. El presupuesto de 100 kB cuenta solo `main-*.js` y `main-*.css`; la página se mide aparte. App: 99.108 B (JavaScript 92.181 B, CSS 6.927 B); página: 5.119 B (JavaScript 337 B, CSS 4.782 B).
 
-**Presupuesto de 105 kB (2026-12-11, decisión 112):** para el tooltip y la copia de las muestras (D1) y el selector de color (D2), que no cabían en los 892 B que quedaban. Lo que cuenta no cambia (`main-*.js` y `main-*.css`). Tras D1: app 100.871 B (JavaScript 93.691 B, CSS 7.180 B); la analítica (1.077 B) y la página (JavaScript 337 B, CSS 4.782 B), sin cambios.
+**Presupuesto de 105 kB (2026-12-11, decisión 112):** para el tooltip y la copia de las muestras (D1) y el selector de color (D2), que no cabían en los 892 B que quedaban. Lo que cuenta no cambia (`main-*.js` y `main-*.css`). Tras D1: app 100.871 B (JavaScript 93.691 B, CSS 7.180 B); la analítica (1.077 B) y la página (JavaScript 337 B, CSS 4.782 B), sin cambios. Tras D2 (selector de color, decisión 118): app 102.650 B (JavaScript 95.178 B, CSS 7.472 B), 1.779 B más; quedan 2.350 B. La analítica y la página, sin cambios.
 
 El JavaScript es casi todo React y React DOM: la página solo pinta un `h1`. Para referencia, los archivos que genera `npm run tokens` pesan 21.313 B (`tokens.css`, 3.646 B con gzip) y 5.434 B (`theme.css`, 1.038 B con gzip), pero cuánto CSS llega a la página lo decide Tailwind al construir, así que hay que medirlo.
 

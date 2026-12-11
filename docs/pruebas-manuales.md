@@ -43,6 +43,8 @@ Los resultados esperados salen del motor y de los textos de la interfaz en la ra
   Esperado: se descargan `Value.tokens.json`, `colors.css` y `theme.css`; cada archivo es igual a su vista previa. Al pulsar "Copy" (o el botón del icono de la cabecera de la vista previa), "Copied" aparece unos segundos en esa cabecera, junto al icono; el botón "Copy" no cambia. Lo pegado en un editor es el mismo archivo.
 - [ ] **A15. Copiar una muestra (F27, paso D1).** Pasa el ratón por las muestras de la tira de blue; lleva el puntero de la muestra 600 a su tooltip; pulsa Escape; haz clic en la muestra 600 y después en la 500, y pega en un editor. En una ventana de menos de 640 px, pasa el ratón por una muestra de la segunda fila y súbelo hasta su tooltip.
   Esperado: encima de cada muestra, un tooltip con "blue 600 · #1877F2", "4.23 with white · 4.95 with black" y "Click to copy" (en la 600); se queda al llevar el puntero encima y se cierra con Escape. Al hacer clic, el tooltip dice "Copied" y, bajo la cabecera, el toast "Color copied: #1877F2" con un círculo azul, que se va a los 3 s; con la 500, lo mismo con su hex, y el tooltip de la 500 no se cierra. Lo pegado es el hex de la 500. En la ventana estrecha, el tooltip no cambia al subir el puntero hasta él.
+- [ ] **A16. Selector de color (F28, paso D2).** Haz clic en la muestra de debajo de "Your color". Haz clic en un punto del área; arrastra el punto y sal del área sin soltar; haz clic en la barra de tono. Con el selector abierto, escribe `#808080` en el campo; cierra con la muestra, vuelve a abrir, y escribe `#0E4C4C`. Cierra, escribe `#7A1F1F` con el selector cerrado y ábrelo. Con la CPU frenada (DevTools → Performance → CPU: 4× slowdown) y 30 pasos con Radix y los cuatro roles (`<página>/?steps=30&names=radix&danger=suggested&warning=suggested&success=suggested&info=suggested`), arrastra el punto deprisa. En Chrome o Edge, pulsa el cuentagotas y haz clic en un color de otra ventana; repítelo y pulsa Escape.
+  Esperado: debajo de la muestra se abre un área de color con un punto y, debajo, una barra con todos los tonos (y el cuentagotas en Chrome y Edge; en Safari y Firefox no sale). Cada clic cambia el color sin arrastrar; el campo, la muestra, "Using #…" y las tiras siguen al punto mientras se arrastra, y el punto se queda en el borde al salir del área. Con `#808080` el punto va al borde izquierdo, a media altura, y la barra conserva el tono, también al cerrar y volver a abrir; con `#0E4C4C`, el punto y la barra van a ese verde azulado; con `#7A1F1F` escrito con el selector cerrado, al abrirlo el punto ya está en ese rojo oscuro. La muestra cierra el selector y su flecha mira otra vez hacia abajo. Con la CPU frenada, el punto sigue al ratón sin saltos ni retrasos, aunque las tiras se pongan al día al parar. El cuentagotas pone en el campo el color tomado; con Escape se cierra sin cambiar el color (apunta si también se cierra el selector). En el panel de ajustes de una ventana estrecha pasa lo mismo, y arrastrar dentro del área no desplaza el panel.
 
 ## 2. Comprobaciones de `ux.md` §10
 
@@ -86,6 +88,8 @@ Con el ratón o el trackpad apartados. En Safari, activa antes Ajustes → Avanz
   Esperado: la página se abre en la misma pestaña; el orden es logotipo, "How it works", "Back to colorgods", el índice, los enlaces del texto y el pie; cada enlace del índice lleva a su apartado, con el título a la vista bajo la cabecera; "Back to colorgods" y Atrás vuelven a la app con los mismos ajustes. Abierta la página directamente (escribiendo `/how-it-works`), "Back to colorgods" lleva a la app con los valores por defecto. Abierta en otra pestaña (Cmd+clic o clic central), "Back to colorgods" puede llevar a la app sin los ajustes o con los de una visita anterior en esa pestaña: no es un fallo (decisión 108), apúntalo solo si pasa en la misma pestaña.
 - [ ] **T10. Muestras (F27, paso D1).** Llega con Tab a la tira de blue; pulsa las flechas, Inicio y Fin; Escape; Intro; Espacio; Tab; y vuelve con Mayúsculas-Tab. En una ventana de menos de 640 px, las flechas arriba y abajo.
   Esperado: Tab entra en la muestra de la marca (600), con el anillo de foco negro y un borde blanco por dentro (también en modo oscuro, H3) y el tooltip encima; las flechas van de una muestra a la de al lado y se paran en los extremos; Inicio y Fin, a la primera y a la última. Escape cierra el tooltip y el foco se queda. Intro y Espacio copian y sale el toast con el hex; Escape también lo quita. Cmd+← (Atrás en Safari) no mueve el foco dentro de la tira. Tab pasa a la tira de neutral y, después, al control siguiente; al volver, la tira recuerda la muestra en la que estabas. En la ventana estrecha (8 muestras por fila), arriba y abajo saltan una fila. Con 30 pasos y la tira desplazable (A8), Fin desplaza la tira hasta la última muestra y el tooltip se ve entero.
+- [ ] **T11. Selector de color (F28, paso D2).** Con Tab, llega a la muestra de debajo de "Your color" y pulsa Intro. Tab; flechas (con y sin Mayúsculas), Re Pág, Av Pág, Inicio y Fin; Tab; flechas; Tab; Mayúsculas-Tab; Escape. Abre con Espacio y pulsa Escape en la muestra. En la ventana estrecha, repítelo dentro del panel de ajustes y pulsa Escape dos veces.
+  Esperado: Intro abre el selector y el foco se queda en la muestra. Tab entra en el área, con el anillo de foco alrededor del área; → y ← mueven el punto en horizontal y ↑ y ↓ en vertical, un 1 % por pulsación (un 10 % con Mayúsculas); Re Pág y Av Pág mueven un 10 % y Inicio y Fin llevan al extremo, en el eje de la última flecha. Con Alt, Ctrl o Cmd, las flechas hacen lo mismo que solas (en Safari, Cmd+← no va Atrás: apúntalo si va). El siguiente Tab va a la barra de tono (las flechas cambian el tono, de 10 en 10 con Mayúsculas), luego al cuentagotas en Chrome y Edge, y luego a "Steps"; Mayúsculas-Tab vuelve al área con una sola parada. Escape cierra el selector y el foco vuelve a la muestra. En el panel estrecho, el primer Escape cierra solo el selector y el segundo cierra el panel.
 
 ## 4. VoiceOver en macOS
 
@@ -105,6 +109,8 @@ Activar y desactivar: ⌘F5. Navegar: Control-Opción con las flechas, o Tab. Co
 - [ ] **V8. Encabezados.** Con el rotor (Control-Opción-U), la lista de encabezados tiene "Settings", "Result" y "Export", y los de dentro del resultado. En `/how-it-works`: "How colorgods works" (nivel 1), un nivel 2 por apartado y "Main color" y "Semantic palettes" (nivel 3).
 - [ ] **V9. Muestras (F27, paso D1).** Con Tab, entra en la tira de blue, muévete con las flechas y pulsa Control-Opción-Espacio en la muestra 600; repítelo en la misma muestra.
   Esperado: al entrar se oye la barra de herramientas y la muestra ("blue 600, your color, #1877F2, 4.23 with white, 4.95 with black, button"); cada flecha dice la muestra nueva, sin leer el tooltip. Al pulsar, "Color copied: #1877F2" una vez; al repetir, se oye otra vez (decisión 114).
+- [ ] **V10. Selector de color (F28, paso D2).** Con Tab, llega a la muestra de debajo de "Your color", ábrela con Control-Opción-Espacio y recorre el selector con Tab y con las flechas.
+  Esperado: la muestra dice "Color picker, Using #1877F2, collapsed, button" (o algo parecido) y, al abrirla, "expanded". En el área se oye "Saturation, 90%" y, tras una pausa, "Arrow keys move the point: left and right change saturation, up and down change brightness."; con ↑, "Brightness, 96%"; cada flecha dice el valor nuevo del eje que cambia. La barra dice "Hue, 214 degrees". El cuentagotas, en Chrome, "Pick a color from the screen, button". Después de mover el punto, la región de estado dice "Scales updated…" una vez, cuando paras. No se oye el hex del color al que llegas (está en el campo): apunta si lo echas de menos (revisor de accesibilidad).
 
 ## 5. VoiceOver en iOS
 
@@ -120,6 +126,8 @@ Activar: Ajustes → Accesibilidad → VoiceOver (o tres pulsaciones del botón 
   Esperado: nada se corta ni se pisa; la página no se desplaza a los lados.
 - [ ] **I7. Muestras (F27, paso D1).** Sin VoiceOver, toca la muestra 600 de blue y pega en Notas; después, con VoiceOver, desliza por la tira y haz doble toque en una muestra.
   Esperado: el toque copia `#1877F2` y sale el toast "Color copied: #1877F2" bajo la cabecera, sin tooltip; ningún toque copia la muestra de al lado. Con VoiceOver, cada muestra dice su nombre, su hex y su contraste, y el doble toque anuncia "Color copied: …".
+- [ ] **I8. Selector de color (F28, paso D2).** Sin VoiceOver, abre el panel de ajustes, toca la muestra de debajo de "Your color", toca un punto del área, arrastra con el dedo dentro del área hacia arriba y toca la barra de tono. Después, con VoiceOver, desliza por el selector y, en "Saturation", "Brightness" y "Hue", desliza hacia arriba y hacia abajo con un dedo.
+  Esperado: cada toque cambia el color; al arrastrar dentro del área, el panel no se desplaza y la página de detrás tampoco. No sale el cuentagotas. Con VoiceOver se llega a los tres deslizadores, cada uno dice su valor, y deslizar hacia arriba o hacia abajo lo cambia. Al tocar el punto con VoiceOver, apunta si dice "Saturation" o "Brightness" (los deslizadores están ahí, pero miden 1 px).
 
 ## 6. Texto grande y zoom (1.4.4 y 1.4.10)
 
@@ -133,7 +141,7 @@ Activar: Ajustes → Accesibilidad → VoiceOver (o tres pulsaciones del botón 
 ## 7. Colores forzados y color
 
 - [ ] **H1. Colores forzados.** En Firefox: Ajustes → General → Idioma y apariencia, la opción de colores o "Control de contraste", con colores personalizados que sustituyan a los de la página (el nombre de la opción cambia entre versiones de Firefox; no se ha comprobado en la versión actual). Si tienes un PC con Windows: Configuración → Accesibilidad → Temas de contraste.
-  Esperado: se ven los bordes de los campos, las casillas, los botones, el anillo de foco, las marcas ✓ de la regla y de la marca, y el contorno de cada muestra de color.
+  Esperado: se ven los bordes de los campos, las casillas, los botones, el anillo de foco, las marcas ✓ de la regla y de la marca, y el contorno de cada muestra de color. Con el selector de color abierto (F28), la muestra, el área y la barra de tono conservan sus colores, el área tiene borde y el anillo de foco se ve en la muestra, en el área y en la barra.
 - [ ] **H2. Sin color (1.4.1).** En el Mac: Ajustes del Sistema → Accesibilidad → Pantalla → Filtros de color → Escala de grises.
   Esperado: se sigue sabiendo cuál es el paso de la marca (✓), qué cumple en el par (Pass o Fail en texto), qué es aviso y qué es nota (icono y texto) y qué pasos cumplen la regla (✓ y texto). Con danger y warning activos, cada tira y cada pestaña de la tabla se distingue por su nombre.
 - [ ] **H3. Modo oscuro.** Pon el sistema en oscuro (Ajustes del Sistema → Aspecto).
@@ -147,7 +155,7 @@ Activar: Ajustes → Accesibilidad → VoiceOver (o tres pulsaciones del botón 
 
 ## 9. Navegadores
 
-Repite en cada uno A1 a A8, A13 a A15, B4, B6, T1, T10 y Z2 (en iOS, I7 en lugar de A15 y T10) (en el iPhone, en lugar de Z2, gira el móvil y amplía con dos dedos: la página no se desplaza a los lados).
+Repite en cada uno A1 a A8, A13 a A16, B4, B6, T1, T10, T11 y Z2 (en iOS, I7 e I8 en lugar de A15, A16, T10 y T11) (en el iPhone, en lugar de Z2, gira el móvil y amplía con dos dedos: la página no se desplaza a los lados).
 
 | Prueba | Safari (Mac) | Chrome (Mac) | Firefox (Mac) | Safari (iOS) |
 |---|---|---|---|---|
@@ -155,6 +163,7 @@ Repite en cada uno A1 a A8, A13 a A15, B4, B6, T1, T10 y Z2 (en iOS, I7 en lugar
 | A13 y A14 (en iOS, Download abre o guarda el archivo) | [ ] | [ ] | [ ] | [ ] |
 | B4 y B6 | [ ] | [ ] | [ ] | [ ] |
 | A15 y T10 (en iOS, I7) | [ ] | [ ] | [ ] | [ ] |
+| A16 y T11 (en iOS, I8; el cuentagotas, solo en Chrome) | [ ] | [ ] | [ ] | [ ] |
 | T1 (en iOS, con un teclado externo si lo hay) | [ ] | [ ] | [ ] | [ ] |
 | Z2 (en iOS, girar y ampliar) | [ ] | [ ] | [ ] | [ ] |
 | Las fuentes: el texto se ve con la misma letra que en Chrome (Inter, comprobada allí con Chrome sin ventana) y el código de Export, con letra de ancho fijo (JetBrains Mono) | [ ] | [ ] | [ ] | [ ] |
@@ -187,3 +196,4 @@ Para comprobar que no falta nada (comprobación 4 del encargo de C6, parte 1).
 | Navegadores de escritorio y Safari en iOS | §9 |
 | Página "How it works" (decisión 108): índice, vuelta con los ajustes | T9, V8 |
 | F27: tooltip y copia de las muestras (paso D1) | A15, T10, V7, V9, I7 |
+| F28: selector de color, cuentagotas y colores forzados (paso D2) | A16, T11, V10, I8, H1 |
