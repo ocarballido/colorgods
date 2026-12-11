@@ -351,7 +351,7 @@ export function ScaleStrips({ scales, rule, colorName }: { scales: Scale[]; rule
             </div>
             {scales.map((scale, i) => (
               <div key={scale.id} className="grid items-center" style={columns(n)}>
-                <span aria-hidden="true" className="pr-100 text-label-default font-500 leading-snug break-words">
+                <span aria-hidden="true" className="pr-100 text-label-default font-500 leading-snug wrap-break-word">
                   {scale.name}
                 </span>
                 <SwatchStrip scale={scale} info={infos[i]} mobile={false} />

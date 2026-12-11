@@ -63,7 +63,7 @@ export function ExportSection({ result, name, errors, onShowErrors, onGoTo }: Pr
                   name="format"
                   checked={format === i}
                   onChange={() => setFormat(i)}
-                  className="size-[24px] accent-[var(--cg-color-border-accent-strong)]"
+                  className="size-[24px] accent-(--cg-color-border-accent-strong)"
                 />
                 {f.label}
               </label>
@@ -132,7 +132,7 @@ export function ExportSection({ result, name, errors, onShowErrors, onGoTo }: Pr
               // jsx-a11y no contempla una región desplazable enfocable, como la de las tablas.
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
-              className="max-h-[18rem] overflow-auto p-400 font-mono text-code-default leading-normal focus-visible:outline-offset-[-2px]"
+              className="max-h-[18rem] overflow-auto p-400 font-mono text-code-default leading-normal focus-visible:-outline-offset-2"
             >
               {text}
             </pre>

@@ -145,7 +145,7 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
                 checked={s.convention === c.value}
                 aria-describedby={c.value === 'radix' && s.convention === 'radix' ? 'radix-note' : undefined}
                 onChange={() => dispatch({ type: 'convention', convention: c.value })}
-                className="size-[24px] accent-[var(--cg-color-border-accent-strong)]"
+                className="size-[24px] accent-(--cg-color-border-accent-strong)"
               />
               {c.label}
             </label>
