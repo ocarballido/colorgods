@@ -1,6 +1,7 @@
 // Selector de color de "Your color" (F28, decisión 115): conversión entre HSV y hex, el punto según el puntero y las
 // teclas del área de saturación y brillo. Puro, para probarlo con node --test.
 import { hexToRgb, hexs } from '../../tools/scales.mjs';
+import { isShortcut } from './swatchData.ts';
 
 // Modelo HSV, el de Figma y Chrome: tono de 0 a 360 (360 es el mismo rojo que 0) y saturación y brillo de 0 a 1.
 export type Hsv = { h: number; s: number; v: number };
@@ -39,13 +40,17 @@ export const pointToHsv = (x: number, y: number, w: number, h: number, hue: numb
   v: clamp(1 - y / h),
 });
 
+// Una pulsación: la tecla y los modificadores, como en KeyboardEvent.
+export type Key = { key: string; shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean };
+
 // Teclas del área (ux.md §5): las flechas mueven el punto en el plano, de 1 en 1 % o de 10 en 10 con Mayús, y dicen el
 // eje que cambia (el foco va a su deslizador, para que el lector diga el valor nuevo); Re Pág y Av Pág (10 %), Inicio
 // y Fin (0 y 100 %) actúan sobre el deslizador con el foco, como en uno nativo. Se cuenta desde el valor que se dice
 // (redondeado), así que desde un punto del ratón la primera pulsación va al entero siguiente. null: no es una tecla
-// del área.
-export function areaKey(key: string, shift: boolean, hsv: Hsv, axis: Axis): { axis: Axis; hsv: Hsv } | null {
-  const d = shift ? 10 : 1;
+// del área, o lleva Alt, Ctrl o Cmd, que son del navegador en toda la app (decisión 113).
+export function areaKey(e: Key, hsv: Hsv, axis: Axis): { axis: Axis; hsv: Hsv } | null {
+  if (isShortcut(e)) return null;
+  const d = e.shiftKey ? 10 : 1;
   const move = (
     {
       ArrowRight: ['s', d],
@@ -57,21 +62,23 @@ export function areaKey(key: string, shift: boolean, hsv: Hsv, axis: Axis): { ax
       Home: [axis, -100],
       End: [axis, 100],
     } as Record<string, [Axis, number]>
-  )[key];
+  )[e.key];
   if (!move) return null;
   const [to, delta] = move;
   return { axis: to, hsv: { ...hsv, [to]: clamp((Math.round(hsv[to] * 100) + delta) / 100) } };
 }
 
-// Barra de tono: con Mayús, las flechas mueven 10 grados, como en el área. null: sin Mayús o con otra tecla, que lleva
-// el deslizador nativo.
-export function hueKey(key: string, shift: boolean, h: number): number | null {
-  const d = shift
-    ? ({ ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 } as Record<string, number>)[key]
-    : 0;
+// Barra de tono: con Mayús, las flechas mueven 10 grados, como en el área. null: sin Mayús, con otra tecla o con Alt,
+// Ctrl o Cmd, que llevan el deslizador nativo o el navegador.
+export function hueKey(e: Key, h: number): number | null {
+  const d =
+    e.shiftKey && !isShortcut(e)
+      ? ({ ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 } as Record<string, number>)[e.key]
+      : 0;
   return d ? Math.min(360, Math.max(0, Math.round(h) + d)) : null;
 }
 
-// Valor de cada deslizador para el lector de pantalla (aria-valuetext).
-export const valueText = (axis: Axis | 'h', value: number) =>
-  axis === 'h' ? `${Math.round(value)} degrees` : `${Math.round(value * 100)}%`;
+// Lo que dice el lector de pantalla de cada deslizador (aria-valuetext): su valor y el color al que se llega, que si
+// no solo se leería en el campo.
+export const valueText = (axis: Axis | 'h', value: number, hex: string) =>
+  `${axis === 'h' ? `${Math.round(value)} degrees` : `${Math.round(value * 100)}%`}, ${hex}`;

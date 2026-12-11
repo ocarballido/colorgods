@@ -71,47 +71,61 @@ test('un clic o un arrastre en el área: saturación de izquierda a derecha y br
   assert.deepEqual(pointToHsv(260, -10, 200, 100, 30), { h: 30, s: 1, v: 1 });
 });
 
+// Una pulsación como la da el navegador: la tecla y los modificadores.
+const key = (k, mods = {}) => ({ key: k, shiftKey: false, altKey: false, ctrlKey: false, metaKey: false, ...mods });
+const SHIFT = { shiftKey: true };
+
 test('teclado del área: las flechas mueven el punto en el plano y eligen el eje, de 1 en 1 o de 10 en 10 con Mayús', () => {
   const at = { h: 200, s: 0.5, v: 0.5 };
-  assert.deepEqual(areaKey('ArrowRight', false, at, 'v'), { axis: 's', hsv: { h: 200, s: 0.51, v: 0.5 } });
-  assert.deepEqual(areaKey('ArrowLeft', false, at, 'v'), { axis: 's', hsv: { h: 200, s: 0.49, v: 0.5 } });
-  assert.deepEqual(areaKey('ArrowUp', false, at, 's'), { axis: 'v', hsv: { h: 200, s: 0.5, v: 0.51 } });
-  assert.deepEqual(areaKey('ArrowDown', false, at, 's'), { axis: 'v', hsv: { h: 200, s: 0.5, v: 0.49 } });
-  assert.deepEqual(areaKey('ArrowRight', true, at, 's'), { axis: 's', hsv: { h: 200, s: 0.6, v: 0.5 } });
-  assert.deepEqual(areaKey('ArrowDown', true, at, 's'), { axis: 'v', hsv: { h: 200, s: 0.5, v: 0.4 } });
+  assert.deepEqual(areaKey(key('ArrowRight'), at, 'v'), { axis: 's', hsv: { h: 200, s: 0.51, v: 0.5 } });
+  assert.deepEqual(areaKey(key('ArrowLeft'), at, 'v'), { axis: 's', hsv: { h: 200, s: 0.49, v: 0.5 } });
+  assert.deepEqual(areaKey(key('ArrowUp'), at, 's'), { axis: 'v', hsv: { h: 200, s: 0.5, v: 0.51 } });
+  assert.deepEqual(areaKey(key('ArrowDown'), at, 's'), { axis: 'v', hsv: { h: 200, s: 0.5, v: 0.49 } });
+  assert.deepEqual(areaKey(key('ArrowRight', SHIFT), at, 's'), { axis: 's', hsv: { h: 200, s: 0.6, v: 0.5 } });
+  assert.deepEqual(areaKey(key('ArrowDown', SHIFT), at, 's'), { axis: 'v', hsv: { h: 200, s: 0.5, v: 0.4 } });
 });
 
 test('teclado del área: Re Pág, Av Pág, Inicio y Fin actúan sobre el deslizador con el foco, como los nativos', () => {
   const at = { h: 10, s: 0.5, v: 0.5 };
-  assert.deepEqual(areaKey('PageUp', false, at, 'v'), { axis: 'v', hsv: { h: 10, s: 0.5, v: 0.6 } });
-  assert.deepEqual(areaKey('PageDown', false, at, 's'), { axis: 's', hsv: { h: 10, s: 0.4, v: 0.5 } });
-  assert.deepEqual(areaKey('Home', false, at, 's'), { axis: 's', hsv: { h: 10, s: 0, v: 0.5 } });
-  assert.deepEqual(areaKey('End', false, at, 'v'), { axis: 'v', hsv: { h: 10, s: 0.5, v: 1 } });
-  assert.equal(areaKey('Tab', false, at, 's'), null);
-  assert.equal(areaKey('a', false, at, 's'), null);
+  assert.deepEqual(areaKey(key('PageUp'), at, 'v'), { axis: 'v', hsv: { h: 10, s: 0.5, v: 0.6 } });
+  assert.deepEqual(areaKey(key('PageDown'), at, 's'), { axis: 's', hsv: { h: 10, s: 0.4, v: 0.5 } });
+  assert.deepEqual(areaKey(key('Home'), at, 's'), { axis: 's', hsv: { h: 10, s: 0, v: 0.5 } });
+  assert.deepEqual(areaKey(key('End'), at, 'v'), { axis: 'v', hsv: { h: 10, s: 0.5, v: 1 } });
+  assert.equal(areaKey(key('Tab'), at, 's'), null);
+  assert.equal(areaKey(key('a'), at, 's'), null);
 });
 
 test('teclado del área: desde un punto del ratón, la flecha va al siguiente entero y no pasa de los bordes', () => {
-  assert.equal(areaKey('ArrowRight', false, { h: 0, s: 0.7234, v: 0.5 }, 's').hsv.s, 0.73);
-  assert.equal(areaKey('ArrowLeft', false, { h: 0, s: 0.7234, v: 0.5 }, 's').hsv.s, 0.71);
-  assert.equal(areaKey('ArrowRight', false, { h: 0, s: 1, v: 0.5 }, 's').hsv.s, 1);
-  assert.equal(areaKey('ArrowDown', true, { h: 0, s: 1, v: 0.05 }, 'v').hsv.v, 0);
-  assert.equal(areaKey('PageUp', false, { h: 0, s: 1, v: 0.95 }, 'v').hsv.v, 1);
+  assert.equal(areaKey(key('ArrowRight'), { h: 0, s: 0.7234, v: 0.5 }, 's').hsv.s, 0.73);
+  assert.equal(areaKey(key('ArrowLeft'), { h: 0, s: 0.7234, v: 0.5 }, 's').hsv.s, 0.71);
+  assert.equal(areaKey(key('ArrowRight'), { h: 0, s: 1, v: 0.5 }, 's').hsv.s, 1);
+  assert.equal(areaKey(key('ArrowDown', SHIFT), { h: 0, s: 1, v: 0.05 }, 'v').hsv.v, 0);
+  assert.equal(areaKey(key('PageUp'), { h: 0, s: 1, v: 0.95 }, 'v').hsv.v, 1);
+});
+
+test('Alt, Ctrl o Cmd con una tecla del área son del navegador, como en las tiras (decisión 113): el área no las atiende', () => {
+  const at = { h: 10, s: 0.5, v: 0.5 };
+  for (const mod of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }, { metaKey: true, shiftKey: true }]) {
+    assert.equal(areaKey(key('ArrowLeft', mod), at, 'v'), null);
+    assert.equal(areaKey(key('ArrowUp', mod), at, 's'), null);
+    assert.equal(areaKey(key('Home', mod), at, 's'), null);
+  }
 });
 
 test('teclado de la barra de tono: con Mayús, las flechas mueven 10 grados, como en el área, sin salir de 0 a 360', () => {
-  assert.equal(hueKey('ArrowRight', true, 213.85), 224);
-  assert.equal(hueKey('ArrowUp', true, 214), 224);
-  assert.equal(hueKey('ArrowLeft', true, 214), 204);
-  assert.equal(hueKey('ArrowDown', true, 5), 0);
-  assert.equal(hueKey('ArrowRight', true, 355), 360);
-  // Sin Mayús, o con otra tecla, lo lleva el deslizador nativo.
-  assert.equal(hueKey('ArrowRight', false, 214), null);
-  assert.equal(hueKey('PageUp', true, 214), null);
+  assert.equal(hueKey(key('ArrowRight', SHIFT), 213.85), 224);
+  assert.equal(hueKey(key('ArrowUp', SHIFT), 214), 224);
+  assert.equal(hueKey(key('ArrowLeft', SHIFT), 214), 204);
+  assert.equal(hueKey(key('ArrowDown', SHIFT), 5), 0);
+  assert.equal(hueKey(key('ArrowRight', SHIFT), 355), 360);
+  // Sin Mayús, con otra tecla o con Alt, Ctrl o Cmd, lo lleva el deslizador nativo o el navegador.
+  assert.equal(hueKey(key('ArrowRight'), 214), null);
+  assert.equal(hueKey(key('PageUp', SHIFT), 214), null);
+  assert.equal(hueKey(key('ArrowRight', { shiftKey: true, metaKey: true }), 214), null);
 });
 
-test('lo que dice el lector de pantalla de cada deslizador', () => {
-  assert.equal(valueText('s', 0.7234), '72%');
-  assert.equal(valueText('v', 1), '100%');
-  assert.equal(valueText('h', 214.4), '214 degrees');
+test('lo que dice el lector de pantalla de cada deslizador: su valor y el color al que se llega', () => {
+  assert.equal(valueText('s', 0.7234, '#1877F2'), '72%, #1877F2');
+  assert.equal(valueText('v', 1, '#FFFFFF'), '100%, #FFFFFF');
+  assert.equal(valueText('h', 214.4, '#1877F2'), '214 degrees, #1877F2');
 });

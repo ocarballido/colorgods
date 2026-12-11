@@ -90,7 +90,7 @@ export function Tabs({
         <div
           key={t.id}
           className={fill && moved ? 'tab-panel' : undefined}
-          style={{ '--tab-dir': i ? 1 : -1 } as CSSProperties}
+          style={{ '--cg-tab-dir': i ? 1 : -1 } as CSSProperties}
           role="tabpanel"
           id={`panel-${t.id}`}
           aria-labelledby={`tab-${t.id}`}

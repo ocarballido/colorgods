@@ -39,6 +39,24 @@ test('color: el resultado sigue al último válido, también a los intermedios (
   assert.equal(s.touched.color, false);
 });
 
+test('color propio de un rol: el mismo texto devuelve el mismo objeto, como el color de la marca (selector, F28)', () => {
+  const on = run([
+    { type: 'role', role: 'danger', on: true },
+    { type: 'roleChoice', role: 'danger', choice: 'custom', fill: '#E5484D' },
+    { type: 'roleColor', role: 'danger', text: '#D81B60' },
+  ]);
+  assert.equal(reducer(on, { type: 'roleColor', role: 'danger', text: '#D81B60' }), on);
+  const bad = run([{ type: 'roleColor', role: 'danger', text: '#D81B6' }], on);
+  assert.equal(reducer(bad, { type: 'roleColor', role: 'danger', text: '#D81B6' }), bad);
+  // Si ya se salió del campo, el mismo color válido sigue quitando la marca del error.
+  const touched = run([{ type: 'roleBlur', role: 'danger' }], on);
+  const next = reducer(touched, { type: 'roleColor', role: 'danger', text: '#D81B60' });
+  assert.notEqual(next, touched);
+  assert.equal(next.roles.danger.touched, false);
+  // Otro color sí cambia.
+  assert.equal(reducer(on, { type: 'roleColor', role: 'danger', text: '#C2185B' }).roles.danger.color, '#C2185B');
+});
+
 test('color: el mismo texto devuelve el mismo objeto, para no recalcular ni volver a pintar (selector, F28)', () => {
   // El selector manda el hex del punto en cada movimiento; dentro del mismo hex, o con una flecha en el borde del
   // área, es el que ya hay.

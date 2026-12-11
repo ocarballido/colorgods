@@ -207,6 +207,9 @@ export function reducer(s: Settings, a: Action): Settings {
     }
     case 'roleColor': {
       const hex = parseColor(a.text);
+      // Como en 'color': el selector manda el hex del punto en cada movimiento.
+      const r = s.roles[a.role];
+      if (a.text === r.colorText && (!hex || (hex === r.color && !r.touched))) return s;
       return withRole(s, a.role, { colorText: a.text, ...(hex && { color: hex, touched: false }) });
     }
     case 'roleBlur':
