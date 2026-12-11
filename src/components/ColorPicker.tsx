@@ -135,9 +135,10 @@ function ColorPicker({ id, labelledBy, color, typed, opened, onPick }: PickerPro
   // Deslizador del área que está en el orden de Tab: el último que tuvo el foco.
   const [axis, setAxis] = useState<Axis>('s');
   const inputs = { s: useRef<HTMLInputElement>(null), v: useRef<HTMLInputElement>(null) };
-  // Arrastre en curso en el área: el puntero que lo empezó y la caja del área, leída al pulsar (leerla en cada
-  // movimiento obligaría a calcular el diseño de la página que acaba de cambiar el recálculo, antes de mover el punto).
-  const drag = useRef<{ id: number; box: DOMRect }>(null);
+  // Arrastre en curso en el área: el puntero que lo empezó, la caja del área, leída al pulsar (leerla en cada
+  // movimiento obligaría a calcular el diseño de la página que acaba de cambiar el recálculo, antes de mover el punto),
+  // y la apertura del selector en la que empezó, para que acabe al cerrarlo (y no siga si se vuelve a abrir).
+  const drag = useRef<{ id: number; box: DOMRect; opened: Opened | null }>(null);
   const pick = (next: Hsv) => {
     setHsv(next);
     onPick(hsvToHex(next));
@@ -184,8 +185,10 @@ function ColorPicker({ id, labelledBy, color, typed, opened, onPick }: PickerPro
       {/* Solo para el puntero: con teclado, los deslizadores de dentro. Sin preventDefault en mousedown (además de en
           pointerdown, que ya lo evita en Chromium), el clic llevaría el foco a la columna de ajustes, el antecesor que
           se enfoca, y el navegador seleccionaría texto al arrastrar. Solo cuentan el botón principal y el primer dedo
-          (un segundo dedo haría saltar el punto); el arrastre acaba al soltar, al cancelar el sistema el puntero o, si
-          no llega pointerup (se suelta en otra aplicación), con un movimiento sin el botón pulsado. */}
+          (un segundo dedo haría saltar el punto, y al levantarlo no acaba el arrastre del primero); el arrastre acaba
+          al soltar, al cancelar el sistema el puntero, al cerrarse el selector (Escape a mitad del arrastre: el área
+          oculta sigue con el puntero capturado hasta soltar) o, si no llega pointerup (se suelta en otra aplicación),
+          con un movimiento sin el botón pulsado. */}
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div
         className="picker-area"
@@ -195,18 +198,19 @@ function ColorPicker({ id, labelledBy, color, typed, opened, onPick }: PickerPro
           if (e.button || !e.isPrimary) return;
           e.preventDefault();
           e.currentTarget.setPointerCapture(e.pointerId);
-          drag.current = { id: e.pointerId, box: e.currentTarget.getBoundingClientRect() };
+          drag.current = { id: e.pointerId, box: e.currentTarget.getBoundingClientRect(), opened };
           inputs[axis].current?.focus({ preventScroll: true });
           fromPointer(e, drag.current.box);
         }}
-        // Cerrado (Escape a mitad del arrastre), el área oculta sigue con el puntero capturado hasta soltar: no cuenta.
         onPointerMove={(e) => {
           const d = drag.current;
           if (d?.id !== e.pointerId) return;
-          if (opened && e.buttons & 1) fromPointer(e, d.box);
+          if (d.opened === opened && e.buttons & 1) fromPointer(e, d.box);
           else drag.current = null;
         }}
-        onLostPointerCapture={() => (drag.current = null)}
+        onLostPointerCapture={(e) => {
+          if (drag.current?.id === e.pointerId) drag.current = null;
+        }}
       >
         {slider('s', 'Saturation')}
         {slider('v', 'Brightness')}
@@ -229,7 +233,8 @@ function ColorPicker({ id, labelledBy, color, typed, opened, onPick }: PickerPro
             e.preventDefault();
             pick({ ...hsv, h });
           }}
-          onChange={(e) => pick({ ...hsv, h: Number(e.target.value) })}
+          // Cerrado (Escape a mitad del arrastre), lo que el deslizador nativo mande hasta soltar no cuenta.
+          onChange={(e) => opened && pick({ ...hsv, h: Number(e.target.value) })}
           className="hue min-w-0 flex-1"
           style={{ '--cg-thumb': hue } as CSSProperties}
         />
