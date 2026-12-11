@@ -113,6 +113,7 @@ La interfaz es solo en inglés (decisión 13). Borradores; el texto final se aju
 - **Color propio que colisiona con la marca (F23):** "This {role} color is close to your color, so people may confuse them. Don't rely on color alone: show {role} messages with an icon and text."
 - **Roles parecidos (F23):** "{Role a} and {role b} are very close in color. Choose colors that are easier to tell apart."
 - **Fuera del margen (F23):** "Design systems don't use this hue for {role}: they use {min}° to {max}° (OKLCH hue)."
+- **Muestras (F27, decisiones 113 y 114):** tooltip "{scale} {step} · {hex}", "{ratio} with white · {ratio} with black" y "Click to copy", que pasa a "Copied" o "Couldn’t copy"; toast "Color copied: {hex}" y, si falla, "Couldn’t copy. The hex is in the table."; la línea de debajo de las tiras empieza por "Click any step to copy its hex."
 
 ## 4. Candidatas para versiones siguientes
 
@@ -129,7 +130,7 @@ Sin orden de prioridad salvo la primera (decisión 34).
 | Otras exportaciones | DTCG 2025.10 con `colorSpace` `oklch` y `hex` de alternativa, CSS con `oklch()`, JSON plano, SCSS. Cada una con su prueba de uso; antes de prometer `oklch` en Figma, probar su importación en C5 (decisión 34). |
 | Copiar como muestras o SVG | Para pegar en una herramienta de diseño, como ColorScale. Complementa a F14 (muestras, no variables). |
 | Elegir qué pasos exportar | La columna "Exportar" del curso (D46). Con N libre no hace falta en la versión 1. |
-| Copiar el valor de una fila | Copiar el hex o el `oklch()` desde la tabla. |
+| Copiar el valor de una fila | Copiar el hex o el `oklch()` desde la tabla. Desde D1, el hex se copia desde las tiras (F27). |
 | Otras entradas | `oklch()`, nombres de color CSS. |
 | Curvas de otros sistemas | Además de las de Tailwind CSS (decisión 16). Con el método D darían solo la forma del croma; la escalera sigue siendo la de Tailwind. De cada sistema hay que comprobar licencia y datos. |
 | Curvas propias | Que el usuario dibuje o pegue su curva de croma. |
@@ -159,3 +160,12 @@ Respondidas el 2026-10-11: Oscar sigue las cuatro recomendaciones (decisiones 35
 2. **Aviso de extremo sobre la escalera** (§2), que con 11 pasos es exactamente "marca en 50, 100, 900 o 950" y no depende de la curva. Recomendación: sí.
 3. **Colisión de roles a la misma luminancia relativa** (F22): con los 13 colores da los mismos avisos que antes. Recomendación: sí, con el umbral 0,05 aún provisional (decisión 21).
 4. **Tiempo de cálculo.** El prototipo tarda 115 ms en las seis escalas de 30 pasos y, con tablas, de 22 a 25 ms según la ejecución (Node, `a7b.mjs`), frente a 1,5 ms del método C. Recomendación: mantener el cálculo al momento (decisión 25) y que C3 lo optimice (el ajuste a sRGB es lo que más tarda); si en C4 un móvil de gama media nota retraso, calcular en segundo plano (Web Worker).
+
+## 7. Después de la versión 1 (fase D)
+
+Funcionalidades nuevas tras publicar la versión 1, con el encargo de Oscar del 2026-12-11 (decisiones 112 a 115).
+
+| ID | Funcionalidad | Criterio de aceptación |
+|---|---|---|
+| F27 | **Copiar una muestra** (paso D1, decisiones 113 y 114): cada muestra de las tiras copia su hex con un clic, un toque, Intro o Espacio, y un toast lo confirma ("Color copied: #1877F2"). Con ratón o con el foco del teclado, un tooltip da el paso, el hex y el contraste con blanco y con negro. | Con `#1877F2` y 11 pasos, el tooltip de la marca dice "blue 600 · #1877F2" y "4.23 with white · 4.95 with black", y el contraste se trunca como en F11 (`#0078D7` da 4.49 con blanco). El portapapeles recibe el hex en mayúsculas, como en la tabla. El toast está bajo la cabecera 3 s y se anuncia; si se copia el mismo color otra vez, se anuncia otra vez. Cada tira es una parada de Tab; las flechas, Inicio y Fin se mueven dentro, y el tooltip sale con el foco del teclado y se cierra con Escape (1.4.13). El puntero llega al tooltip sin pasar por otra muestra, también en las filas de 8 de móvil, y al copiar dos muestras seguidas las dos dicen "Copied". Con el dedo no sale tooltip. Mostrar el tooltip no vuelve a pintar las tiras. |
+| F28 | **Selector de color visual** (paso D2, decisión 115): la muestra de "Your color" abre, debajo, un área de saturación y brillo y una barra de tono. | Pendiente de D2. Lo decidido: el campo y el selector se siguen (cambiar uno cambia el otro); se usa con teclado y con un clic, sin arrastrar (2.5.7); el punto del selector no espera al recálculo de la página. |

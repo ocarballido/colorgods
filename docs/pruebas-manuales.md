@@ -41,6 +41,8 @@ Los resultados esperados salen del motor y de los textos de la interfaz en la ra
   Esperado: el botón dice "Link copied" unos segundos. La pestaña nueva abre con los mismos ajustes y el mismo resultado. Un enlace con solo el color (`<página>/?color=1A2B5C`) propone el nombre y la curva (`blue`).
 - [ ] **A14. Descargar y copiar (F14 a F17).** En Export, con cada formato ("DTCG for Figma", "CSS", "Tailwind @theme"), pulsa "Download …" y después "Copy".
   Esperado: se descargan `Value.tokens.json`, `colors.css` y `theme.css`; cada archivo es igual a su vista previa. Al pulsar "Copy" (o el botón del icono de la cabecera de la vista previa), "Copied" aparece unos segundos en esa cabecera, junto al icono; el botón "Copy" no cambia. Lo pegado en un editor es el mismo archivo.
+- [ ] **A15. Copiar una muestra (F27, paso D1).** Pasa el ratón por las muestras de la tira de blue; lleva el puntero de la muestra 600 a su tooltip; pulsa Escape; haz clic en la muestra 600 y después en la 500, y pega en un editor. En una ventana de menos de 640 px, pasa el ratón por una muestra de la segunda fila y súbelo hasta su tooltip.
+  Esperado: encima de cada muestra, un tooltip con "blue 600 · #1877F2", "4.23 with white · 4.95 with black" y "Click to copy" (en la 600); se queda al llevar el puntero encima y se cierra con Escape. Al hacer clic, el tooltip dice "Copied" y, bajo la cabecera, el toast "Color copied: #1877F2" con un círculo azul, que se va a los 3 s; con la 500, lo mismo con su hex, y el tooltip de la 500 no se cierra. Lo pegado es el hex de la 500. En la ventana estrecha, el tooltip no cambia al subir el puntero hasta él.
 
 ## 2. Comprobaciones de `ux.md` §10
 
@@ -69,7 +71,7 @@ Las 1 a 6, 8 (sin la parte del tope) y 9 se comprobaron en C4 con Chrome manejad
 Con el ratón o el trackpad apartados. En Safari, activa antes Ajustes → Avanzado → "Pulsar Tab para resaltar cada ítem de una página web" (si no, Tab se salta los enlaces).
 
 - [ ] **T1. Orden.** Desde la barra de direcciones, pulsa Tab una y otra vez hasta el final.
-  Esperado: el anillo de foco se ve siempre y nunca desaparece en algo invisible. Orden en dos columnas (1024 px o más): cabecera ("How it works"), "Skip to result" (solo se ve con el foco), pestañas de ajustes, cada control de "Main color" en el orden de la pantalla, el resultado ("Back to settings", que solo se ve con el foco; resumen y sus botones, avisos, tiras si se desplazan, par, pestañas y tabla), Export y el pie. En una columna: "How it works", el botón de menú ("Settings") y el resultado, sin enlaces de saltar (decisión 95). "How it works" lleva a la página `/how-it-works` (decisión 108).
+  Esperado: el anillo de foco se ve siempre y nunca desaparece en algo invisible. Orden en dos columnas (1024 px o más): cabecera ("How it works"), "Skip to result" (solo se ve con el foco), pestañas de ajustes, cada control de "Main color" en el orden de la pantalla, el resultado ("Back to settings", que solo se ve con el foco; resumen y sus botones, avisos, la región de las tiras si se desplaza, cada tira con una sola parada (F27), par, pestañas y tabla), Export y el pie. En una columna: "How it works", el botón de menú ("Settings") y el resultado, sin enlaces de saltar (decisión 95). "How it works" lleva a la página `/how-it-works` (decisión 108).
 - [ ] **T1b. El foco no queda tapado (2.4.11).** Baja hasta la mitad de la página y recorre hacia atrás con Mayúsculas-Tab; pulsa también "Show in table" en un aviso.
   Esperado: el control con el foco nunca queda debajo de la cabecera fija; se ve entero o, como poco, una parte.
 - [ ] **T2. Enlaces de saltar y panel de ajustes.** En la ventana ancha, "Skip to result" lleva al resultado y "Back to settings" vuelve a los ajustes. En la ventana estrecha (menos de 1024 px) o en el móvil con teclado, el botón de menú ("Settings") abre el panel de ajustes, el foco entra en él y Tab no sale; Escape y el botón de cerrar lo cierran y el foco vuelve al botón de menú. Con ratón o dedo: un clic en el fondo oscuro lo cierra y uno en la parte vacía del panel, no. Con el panel abierto, ensancha la ventana por encima de 1024 px: el panel se cierra, los ajustes vuelven a la columna y el foco se ve en ella. Con VoiceOver y el panel abierto, marca y desmarca un rol: se oye "Scales updated…" una sola vez (decisión 95).
@@ -82,6 +84,8 @@ Con el ratón o el trackpad apartados. En Safari, activa antes Ajustes → Avanz
   Esperado: el foco va a "Fix 1 error to export"; Tab llega a su enlace e Intro lleva al campo del color.
 - [ ] **T9. "How it works" (decisión 108).** Cambia algunos ajustes (por ejemplo, 12 pasos y SDS) y pulsa "How it works" de la cabecera con Intro. Recorre la página con Tab y pulsa Intro en cada enlace del índice; después, "Back to colorgods". Vuelve a la página y usa el botón Atrás del navegador.
   Esperado: la página se abre en la misma pestaña; el orden es logotipo, "How it works", "Back to colorgods", el índice, los enlaces del texto y el pie; cada enlace del índice lleva a su apartado, con el título a la vista bajo la cabecera; "Back to colorgods" y Atrás vuelven a la app con los mismos ajustes. Abierta la página directamente (escribiendo `/how-it-works`), "Back to colorgods" lleva a la app con los valores por defecto. Abierta en otra pestaña (Cmd+clic o clic central), "Back to colorgods" puede llevar a la app sin los ajustes o con los de una visita anterior en esa pestaña: no es un fallo (decisión 108), apúntalo solo si pasa en la misma pestaña.
+- [ ] **T10. Muestras (F27, paso D1).** Llega con Tab a la tira de blue; pulsa las flechas, Inicio y Fin; Escape; Intro; Espacio; Tab; y vuelve con Mayúsculas-Tab. En una ventana de menos de 640 px, las flechas arriba y abajo.
+  Esperado: Tab entra en la muestra de la marca (600), con el anillo de foco negro y un borde blanco por dentro (también en modo oscuro, H3) y el tooltip encima; las flechas van de una muestra a la de al lado y se paran en los extremos; Inicio y Fin, a la primera y a la última. Escape cierra el tooltip y el foco se queda. Intro y Espacio copian y sale el toast con el hex; Escape también lo quita. Cmd+← (Atrás en Safari) no mueve el foco dentro de la tira. Tab pasa a la tira de neutral y, después, al control siguiente; al volver, la tira recuerda la muestra en la que estabas. En la ventana estrecha (8 muestras por fila), arriba y abajo saltan una fila. Con 30 pasos y la tira desplazable (A8), Fin desplaza la tira hasta la última muestra y el tooltip se ve entero.
 
 ## 4. VoiceOver en macOS
 
@@ -97,8 +101,10 @@ Activar y desactivar: ⌘F5. Navegar: Control-Opción con las flechas, o Tab. Co
   Esperado: se anuncia "Copied" y "Link copied", una vez cada uno.
 - [ ] **V6. Roles.** Marca danger en "Semantic palettes", elige un paso de danger en "Text" del par y vuelve a la casilla de danger para desmarcarla.
   Esperado: se anuncia "The pair was reset because danger was turned off." y, por separado, "Scales updated: 11 steps, …" (son dos anuncios, no una repetición); el foco se queda en la casilla.
-- [ ] **V7. Lo que no se ve.** Las tiras se leen como una imagen ("blue, 11 steps from 50 to 950; your color is 600"); las filas White AA y Black AA (desde 640 px de ancho), como una frase con los pasos que cumplen ("White AA: 700, 800, 900, 950"); el gráfico de la curva, un paso por elemento con su croma y "your color" en el de la marca; la tabla, con cabeceras de fila y columna.
+- [ ] **V7. Lo que no se ve.** Cada tira es una barra de herramientas ("blue, 11 steps from 50 to 950; your color is 600, toolbar") de botones, uno por muestra (paso D1); las filas White AA y Black AA (desde 640 px de ancho), como una frase con los pasos que cumplen ("White AA: 700, 800, 900, 950"); el gráfico de la curva, un paso por elemento con su croma y "your color" en el de la marca; la tabla, con cabeceras de fila y columna.
 - [ ] **V8. Encabezados.** Con el rotor (Control-Opción-U), la lista de encabezados tiene "Settings", "Result" y "Export", y los de dentro del resultado. En `/how-it-works`: "How colorgods works" (nivel 1), un nivel 2 por apartado y "Main color" y "Semantic palettes" (nivel 3).
+- [ ] **V9. Muestras (F27, paso D1).** Con Tab, entra en la tira de blue, muévete con las flechas y pulsa Control-Opción-Espacio en la muestra 600; repítelo en la misma muestra.
+  Esperado: al entrar se oye la barra de herramientas y la muestra ("blue 600, your color, #1877F2, 4.23 with white, 4.95 with black, button"); cada flecha dice la muestra nueva, sin leer el tooltip. Al pulsar, "Color copied: #1877F2" una vez; al repetir, se oye otra vez (decisión 114).
 
 ## 5. VoiceOver en iOS
 
@@ -112,6 +118,8 @@ Activar: Ajustes → Accesibilidad → VoiceOver (o tres pulsaciones del botón 
   Esperado: cada toque activa el control que querías, nunca el de al lado.
 - [ ] **I6. Texto grande en el iPhone.** En Safari, botón "Aa" (o el de la izquierda de la barra de direcciones) y el tamaño del texto al máximo.
   Esperado: nada se corta ni se pisa; la página no se desplaza a los lados.
+- [ ] **I7. Muestras (F27, paso D1).** Sin VoiceOver, toca la muestra 600 de blue y pega en Notas; después, con VoiceOver, desliza por la tira y haz doble toque en una muestra.
+  Esperado: el toque copia `#1877F2` y sale el toast "Color copied: #1877F2" bajo la cabecera, sin tooltip; ningún toque copia la muestra de al lado. Con VoiceOver, cada muestra dice su nombre, su hex y su contraste, y el doble toque anuncia "Color copied: …".
 
 ## 6. Texto grande y zoom (1.4.4 y 1.4.10)
 
@@ -139,13 +147,14 @@ Activar: Ajustes → Accesibilidad → VoiceOver (o tres pulsaciones del botón 
 
 ## 9. Navegadores
 
-Repite en cada uno A1 a A8, A13, A14, B4, B6, T1 y Z2 (en el iPhone, en lugar de Z2, gira el móvil y amplía con dos dedos: la página no se desplaza a los lados).
+Repite en cada uno A1 a A8, A13 a A15, B4, B6, T1, T10 y Z2 (en iOS, I7 en lugar de A15 y T10) (en el iPhone, en lugar de Z2, gira el móvil y amplía con dos dedos: la página no se desplaza a los lados).
 
 | Prueba | Safari (Mac) | Chrome (Mac) | Firefox (Mac) | Safari (iOS) |
 |---|---|---|---|---|
 | A1 a A8 | [ ] | [ ] | [ ] | [ ] |
 | A13 y A14 (en iOS, Download abre o guarda el archivo) | [ ] | [ ] | [ ] | [ ] |
 | B4 y B6 | [ ] | [ ] | [ ] | [ ] |
+| A15 y T10 (en iOS, I7) | [ ] | [ ] | [ ] | [ ] |
 | T1 (en iOS, con un teclado externo si lo hay) | [ ] | [ ] | [ ] | [ ] |
 | Z2 (en iOS, girar y ampliar) | [ ] | [ ] | [ ] | [ ] |
 | Las fuentes: el texto se ve con la misma letra que en Chrome (Inter, comprobada allí con Chrome sin ventana) y el código de Export, con letra de ancho fijo (JetBrains Mono) | [ ] | [ ] | [ ] | [ ] |
@@ -177,3 +186,4 @@ Para comprobar que no falta nada (comprobación 4 del encargo de C6, parte 1).
 | DTCG en Figma (F14, C5) | G1, G2 |
 | Navegadores de escritorio y Safari en iOS | §9 |
 | Página "How it works" (decisión 108): índice, vuelta con los ajustes | T9, V8 |
+| F27: tooltip y copia de las muestras (paso D1) | A15, T10, V7, V9, I7 |
