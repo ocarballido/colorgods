@@ -117,6 +117,10 @@ export const buttonClass = (primary?: boolean) =>
       : 'border-neutral-strong text-neutral-default hover:bg-neutral-hover active:bg-neutral-active aria-disabled:cursor-not-allowed aria-disabled:text-neutral-subtle aria-disabled:hover:bg-transparent'
   }`;
 
+// IconButton de ColorScaleUI: 40 × 40 px, sin fondo en reposo.
+export const iconButtonClass =
+  'rounded-control p-200 text-neutral-default hover:bg-neutral-hover active:bg-neutral-active';
+
 export function Button({ children, onClick, inactive, label, primary, className = '' }: ButtonProps) {
   return (
     <button

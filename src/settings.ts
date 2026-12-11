@@ -146,6 +146,9 @@ export function reducer(s: Settings, a: Action): Settings {
   switch (a.type) {
     case 'color': {
       const hex = parseColor(a.text);
+      // Nada cambia (el selector de F28 manda el hex del punto en cada movimiento, y puede ser el que ya hay): el mismo
+      // objeto, así React no vuelve a pintar la página.
+      if (a.text === s.colorText && (!hex || (hex === s.color && !s.touched.color))) return s;
       const next = { ...s, colorText: a.text, color: hex ?? s.color };
       return hex ? touch(next, 'color', false) : next;
     }

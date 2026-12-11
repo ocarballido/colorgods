@@ -39,6 +39,23 @@ test('color: el resultado sigue al último válido, también a los intermedios (
   assert.equal(s.touched.color, false);
 });
 
+test('color: el mismo texto devuelve el mismo objeto, para no recalcular ni volver a pintar (selector, F28)', () => {
+  // El selector manda el hex del punto en cada movimiento; dentro del mismo hex, o con una flecha en el borde del
+  // área, es el que ya hay.
+  const s = run([{ type: 'color', text: '#33CC99' }]);
+  assert.equal(reducer(s, { type: 'color', text: '#33CC99' }), s);
+  // Con un texto no válido repetido, tampoco cambia nada.
+  const bad = run([{ type: 'color', text: '#33CC9' }], s);
+  assert.equal(reducer(bad, { type: 'color', text: '#33CC9' }), bad);
+  // Si ya se salió del campo, el mismo color válido sigue quitando la marca del error, como antes.
+  const touched = run([{ type: 'blur', field: 'color' }], s);
+  const next = reducer(touched, { type: 'color', text: '#33CC99' });
+  assert.notEqual(next, touched);
+  assert.equal(next.touched.color, false);
+  // El mismo hex escrito de otra forma cambia el texto del campo.
+  assert.equal(reducer(s, { type: 'color', text: '#33cc99' }).colorText, '#33cc99');
+});
+
 test('nombre: error de F5 sin bloquear el cálculo', () => {
   const blue = suggest('#1877F2').name;
   assert.equal(nameError(initialSettings, blue), null);

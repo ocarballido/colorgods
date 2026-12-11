@@ -1,7 +1,8 @@
-// Pestaña "Main color" (decisión 61), en el orden de ux.md §5: color (F1), nombre (F5), pasos (F2), convención (F6)
-// con nombres personalizados (F6.1) y nota de Radix (F13), curva (F3) con su gráfico, tope de croma (F24) y tinte (F4).
-import { useState, type Dispatch } from 'react';
-import { MAX_STEPS, MIN_STEPS, TW_CURVES, type Scales } from '../../tools/scales.mjs';
+// Pestaña "Main color" (decisión 61), en el orden de ux.md §5: color (F1) con su selector visual (F28), nombre (F5),
+// pasos (F2), convención (F6) con nombres personalizados (F6.1) y nota de Radix (F13), curva (F3) con su gráfico, tope
+// de croma (F24) y tinte (F4).
+import { startTransition, useRef, useState, type Dispatch } from 'react';
+import { MAX_STEPS, MIN_STEPS, TW_CURVES, parseColor, type Scales } from '../../tools/scales.mjs';
 import {
   CONVENTIONS,
   colorError,
@@ -17,6 +18,9 @@ import {
   type Settings,
 } from '../settings';
 import { ChromaChart } from './ChromaChart';
+import { ColorPicker } from './ColorPicker';
+import { ChevronDown } from './icons';
+import { BLACK, WHITE, contrastWith } from './scaleData';
 import { Button, Callout, Checkbox, Select, TextField, hintClass, labelClass } from './ui';
 
 const RADIX_NOTE =
@@ -45,6 +49,18 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
   const achromatic = result.warnings.some((w) => w.code === 'achromatic');
   const brand = result.color.find((x) => x.anchor)!;
   const count = splitNames(s.customText).length;
+  // Selector de color (F28): la muestra lo abre y lo cierra (disclosure). Lo que sale va al campo con startTransition,
+  // así el recálculo de la página no frena el punto (decisión 115); lo que se escribe en el campo mueve el punto.
+  const [picking, setPicking] = useState(false);
+  const [typedColor, setTypedColor] = useState<{ hex: string } | null>(null);
+  const swatch = useRef<HTMLButtonElement>(null);
+  const closePicker = () => {
+    swatch.current?.focus();
+    setPicking(false);
+  };
+  // La flecha de la muestra, en negro o en blanco, el que más contraste tenga con el color (como los nombres de los
+  // pasos en móvil, decisión 60).
+  const dark = contrastWith(s.color, BLACK) >= contrastWith(s.color, WHITE);
 
   const fill = (multiple: boolean) => {
     dispatch({ type: 'fill', multiple });
@@ -67,7 +83,11 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
             value={s.colorText}
             error={colorErr}
             extraDescribedBy="color-using"
-            onChange={(text) => dispatch({ type: 'color', text })}
+            onChange={(text) => {
+              dispatch({ type: 'color', text });
+              const hex = parseColor(text);
+              if (hex) setTypedColor({ hex });
+            }}
             onBlur={() => onBlur('color')}
           />
           <TextField
@@ -81,7 +101,38 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
             onBlur={() => onBlur('name')}
           />
         </div>
-        <div className="h-[56px] rounded-control border border-neutral-default" style={{ background: s.color }} />
+        {/* Con colores forzados conserva su color y lleva el borde del sistema, como las muestras de las tiras. */}
+        <button
+          ref={swatch}
+          type="button"
+          aria-label="Color picker"
+          aria-expanded={picking}
+          aria-controls="color-picker"
+          aria-describedby="color-using"
+          onClick={() => setPicking(!picking)}
+          onKeyDown={(e) => {
+            // Abierto, Escape cierra el selector y no el panel de ajustes de una columna (<dialog>).
+            if (!picking || e.key !== 'Escape') return;
+            e.preventDefault();
+            e.stopPropagation();
+            setPicking(false);
+          }}
+          className="flex h-[56px] items-center justify-end rounded-control border border-neutral-default px-300 forced-color-adjust-none forced-colors:border-[CanvasText]"
+          style={{ background: s.color }}
+        >
+          <ChevronDown
+            size={24}
+            className={`${dark ? 'text-[var(--cg-color-black)]' : 'text-[var(--cg-color-white)]'} ${picking ? 'rotate-180' : ''}`}
+          />
+        </button>
+        <ColorPicker
+          id="color-picker"
+          hidden={!picking}
+          color={s.color}
+          typed={typedColor}
+          onPick={(hex) => startTransition(() => dispatch({ type: 'color', text: hex }))}
+          onClose={closePicker}
+        />
         <p id="color-using" className={hintClass}>
           {colorErr ? `The result still uses ${s.color}.` : `Using ${s.color}`}
         </p>

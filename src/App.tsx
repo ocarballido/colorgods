@@ -19,15 +19,13 @@ import { Tabs } from './components/Tabs';
 import { Logo, SiteFooter, SiteHeader } from './components/SiteChrome';
 import { StatusRegion } from './components/StatusRegion';
 import { Menu, X } from './components/icons';
+import { iconButtonClass } from './components/ui';
 import { blockingErrors, namesLabel, reducer, roleOptions, stepsError, type Field } from './settings';
 import { searchFromSettings, settingsFromSearch } from './url';
 
 // Enlaces de saltar: solo en dos columnas y solo con el foco; en una columna el resultado ya va primero (decisión 95).
 const skipClass =
   'sr-only self-start rounded-control text-body-small leading-normal text-accent-default underline focus:not-sr-only focus:absolute focus:z-20 focus:bg-neutral-default focus:p-200';
-
-// IconButton de ColorScaleUI: 40 × 40 px, sin fondo en reposo.
-const iconButtonClass = 'rounded-control p-200 text-neutral-default hover:bg-neutral-hover active:bg-neutral-active';
 
 // Dos columnas desde 1024 px (el lg de Tailwind CSS).
 const wideQuery = matchMedia('(min-width: 64rem)');

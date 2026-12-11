@@ -96,6 +96,14 @@ export const Menu = ({ size = 24, className }: IconProps) =>
 
 export const X = ({ size = 24, className }: IconProps) => stroked(size, className, <path d="M18 6 6 18M6 6l12 12" />);
 
+// li:pipette, el cuentagotas del selector de color (F28).
+export const Pipette = ({ size = 24, className }: IconProps) =>
+  stroked(
+    size,
+    className,
+    <path d="m2 22 1-1h3l9-9M3 21v-3l9-9m3-3 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />,
+  );
+
 export const ExternalLink = ({ size = 16, className }: IconProps) =>
   stroked(size, className, <path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />);
 
