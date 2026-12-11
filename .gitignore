@@ -25,6 +25,9 @@ dist-ssr
 .claude/worktrees/
 CLAUDE.local.md
 
+# Capturas y registros del servidor MCP de Playwright (instantáneas de la página)
+.playwright-mcp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -40,7 +40,7 @@
   <body>
     <!-- Cabecera y pie como los de la app (SiteHeader y SiteFooter de src/components/SiteChrome.tsx); decisión 108. -->
     <header
-      class="sticky top-0 z-10 flex h-[var(--cg-header-height)] items-center border-b border-neutral-default bg-neutral-translucent px-400 backdrop-blur-[var(--cg-blur-300)]"
+      class="sticky top-0 z-10 flex h-(--cg-header-height) items-center border-b border-neutral-default bg-neutral-translucent px-400 backdrop-blur-300"
     >
       <div class="flex w-full items-center justify-between">
         <a href="/" class="rounded-control">
@@ -54,7 +54,7 @@
         >
       </div>
     </header>
-    <main class="px-400 pt-600 pb-1200 sm:px-600 lg:px-[clamp(2rem,calc(10.526vw_-_4.737rem),5rem)]">
+    <main class="px-400 pt-600 pb-1200 sm:px-600 lg:px-[clamp(2rem,calc(10.526vw-4.737rem),5rem)]">
       <article
         class="mx-auto flex max-w-[45rem] flex-col gap-400 text-body-default leading-normal text-neutral-default"
       >
@@ -118,8 +118,8 @@
 
           <h3 id="main-color">Main color</h3>
           <p>
-            <strong>Your color.</strong> Hex, RGB or HSL. Your color is kept exactly: it becomes one of the steps of
-            your scale, unchanged.
+            <strong>Your color.</strong> Hex, RGB or HSL, or pick it with the color picker, the swatch below the field.
+            Your color is kept exactly: it becomes one of the steps of your scale, unchanged.
           </p>
           <p>
             <strong>Palette name.</strong> The name of your scale in the exports, as in <code>color/blue/500</code> or

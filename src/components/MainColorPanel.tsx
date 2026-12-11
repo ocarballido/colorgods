@@ -1,7 +1,8 @@
-// Pestaña "Main color" (decisión 61), en el orden de ux.md §5: color (F1), nombre (F5), pasos (F2), convención (F6)
-// con nombres personalizados (F6.1) y nota de Radix (F13), curva (F3) con su gráfico, tope de croma (F24) y tinte (F4).
+// Pestaña "Main color" (decisión 61), en el orden de ux.md §5: color (F1) con su selector visual (F28), nombre (F5),
+// pasos (F2), convención (F6) con nombres personalizados (F6.1) y nota de Radix (F13), curva (F3) con su gráfico, tope
+// de croma (F24) y tinte (F4).
 import { useState, type Dispatch } from 'react';
-import { MAX_STEPS, MIN_STEPS, TW_CURVES, type Scales } from '../../tools/scales.mjs';
+import { MAX_STEPS, MIN_STEPS, TW_CURVES, parseColor, type Scales } from '../../tools/scales.mjs';
 import {
   CONVENTIONS,
   colorError,
@@ -17,6 +18,7 @@ import {
   type Settings,
 } from '../settings';
 import { ChromaChart } from './ChromaChart';
+import { SwatchPicker } from './ColorPicker';
 import { Button, Callout, Checkbox, Select, TextField, hintClass, labelClass } from './ui';
 
 const RADIX_NOTE =
@@ -30,9 +32,11 @@ type Props = {
   onBlur: (field: Field) => void;
   result: Scales;
   suggested: { curve: string; name: string };
+  // Si su pestaña es la elegida: al cambiar de pestaña, el selector de color se cierra.
+  active: boolean;
 };
 
-export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggested }: Props) {
+export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggested, active }: Props) {
   const [filled, setFilled] = useState('');
   const shown = (field: Field, error: string | null) => (s.touched[field] ? error : null);
   const colorErr = shown('color', colorError(s));
@@ -45,6 +49,8 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
   const achromatic = result.warnings.some((w) => w.code === 'achromatic');
   const brand = result.color.find((x) => x.anchor)!;
   const count = splitNames(s.customText).length;
+  // Selector de color (F28): lo que se escribe en el campo mueve el punto.
+  const [typedColor, setTypedColor] = useState<{ hex: string } | null>(null);
 
   const fill = (multiple: boolean) => {
     dispatch({ type: 'fill', multiple });
@@ -67,7 +73,11 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
             value={s.colorText}
             error={colorErr}
             extraDescribedBy="color-using"
-            onChange={(text) => dispatch({ type: 'color', text })}
+            onChange={(text) => {
+              dispatch({ type: 'color', text });
+              const hex = parseColor(text);
+              if (hex) setTypedColor({ hex });
+            }}
             onBlur={() => onBlur('color')}
           />
           <TextField
@@ -81,7 +91,18 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
             onBlur={() => onBlur('name')}
           />
         </div>
-        <div className="h-[56px] rounded-control border border-neutral-default" style={{ background: s.color }} />
+        {/* El panel oculto sigue montado (Tabs), así que el selector seguiría abierto al volver a la pestaña: con otra
+            key se vuelve a montar, cerrado, al cambiar de pestaña (una key distinta reinicia el estado, react.dev). */}
+        <SwatchPicker
+          key={active ? 'active' : 'hidden'}
+          id="color"
+          label="Color picker"
+          color={s.color}
+          text={s.colorText}
+          typed={typedColor}
+          describedBy="color-using"
+          onPick={(text) => dispatch({ type: 'color', text })}
+        />
         <p id="color-using" className={hintClass}>
           {colorErr ? `The result still uses ${s.color}.` : `Using ${s.color}`}
         </p>
@@ -129,7 +150,7 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
                 checked={s.convention === c.value}
                 aria-describedby={c.value === 'radix' && s.convention === 'radix' ? 'radix-note' : undefined}
                 onChange={() => dispatch({ type: 'convention', convention: c.value })}
-                className="size-[24px] accent-[var(--cg-color-border-accent-strong)]"
+                className="size-[24px] accent-(--cg-color-border-accent-strong)"
               />
               {c.label}
             </label>

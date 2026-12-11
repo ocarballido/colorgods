@@ -30,7 +30,7 @@ const saveBack = (search: string) => {
 
 export function SiteHeader({ menu, search }: { menu: ReactNode; search: string }) {
   return (
-    <header className="sticky top-0 z-10 flex h-[var(--cg-header-height)] items-center border-b border-neutral-default bg-neutral-translucent px-400 backdrop-blur-[var(--cg-blur-300)]">
+    <header className="sticky top-0 z-10 flex h-(--cg-header-height) items-center border-b border-neutral-default bg-neutral-translucent px-400 backdrop-blur-300">
       <div className="flex w-full items-center justify-between">
         <h1>
           <Logo alt="colorgods" />

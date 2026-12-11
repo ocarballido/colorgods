@@ -10,6 +10,10 @@ export const BLACK = [0, 0, 0];
 
 export const contrastWith = (hex: string, bg: number[]) => contrast(hexToRgb(hex), bg);
 
+// Texto o icono sobre un color, en negro (dark) o en blanco: el que más contraste tenga (decisión 60). Los nombres de
+// los pasos en móvil y la flecha de la muestra de "Your color".
+export const inkClass = (dark: boolean) => (dark ? 'text-[var(--cg-color-black)]' : 'text-[var(--cg-color-white)]');
+
 // El ratio se muestra truncado a dos decimales, no redondeado (decisión 12, F11): #0078D7 con blanco es 4.49.
 export { ratioText } from './pairData.ts';
 

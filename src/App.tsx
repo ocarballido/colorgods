@@ -19,15 +19,13 @@ import { Tabs } from './components/Tabs';
 import { Logo, SiteFooter, SiteHeader } from './components/SiteChrome';
 import { StatusRegion } from './components/StatusRegion';
 import { Menu, X } from './components/icons';
+import { iconButtonClass } from './components/ui';
 import { blockingErrors, namesLabel, reducer, roleOptions, stepsError, type Field } from './settings';
 import { searchFromSettings, settingsFromSearch } from './url';
 
 // Enlaces de saltar: solo en dos columnas y solo con el foco; en una columna el resultado ya va primero (decisión 95).
 const skipClass =
   'sr-only self-start rounded-control text-body-small leading-normal text-accent-default underline focus:not-sr-only focus:absolute focus:z-20 focus:bg-neutral-default focus:p-200';
-
-// IconButton de ColorScaleUI: 40 × 40 px, sin fondo en reposo.
-const iconButtonClass = 'rounded-control p-200 text-neutral-default hover:bg-neutral-hover active:bg-neutral-active';
 
 // Dos columnas desde 1024 px (el lg de Tailwind CSS).
 const wideQuery = matchMedia('(min-width: 64rem)');
@@ -173,7 +171,7 @@ export default function App() {
       // jsx-a11y no contempla una región desplazable enfocable, como la de las tablas.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={wide ? 0 : -1}
-      className={`flex flex-col gap-200 ${wide ? 'sticky top-[var(--cg-header-height)] max-h-[calc(100dvh-var(--cg-header-height))] scroll-py-400 overflow-y-auto p-400' : ''}`}
+      className={`flex flex-col gap-200 ${wide ? 'sticky top-(--cg-header-height) max-h-[calc(100dvh-var(--cg-header-height))] scroll-py-400 overflow-y-auto p-400' : ''}`}
     >
       <h2 id="settings-heading" className="sr-only">
         Settings
@@ -201,6 +199,7 @@ export default function App() {
                   onBlur={onBlur}
                   result={result}
                   suggested={suggested}
+                  active={tab === 'main'}
                 />
               ),
             },
@@ -214,6 +213,7 @@ export default function App() {
                   onBlur={onRoleBlur}
                   result={result}
                   list={list}
+                  active={tab === 'semantic'}
                 />
               ),
             },
@@ -283,7 +283,7 @@ export default function App() {
             </div>
           )}
         </dialog>
-        <div className="min-w-0 flex-1 px-400 py-600 sm:px-600 lg:px-[clamp(2rem,calc(10.526vw_-_4.737rem),5rem)]">
+        <div className="min-w-0 flex-1 px-400 py-600 sm:px-600 lg:px-[clamp(2rem,calc(10.526vw-4.737rem),5rem)]">
           <div className="mx-auto flex max-w-content flex-col gap-600">
             <section id="result" aria-labelledby="result-heading" tabIndex={-1} className="flex flex-col gap-600">
               {wide && (
