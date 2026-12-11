@@ -10,5 +10,5 @@ src/styles/theme.css
 dist/
 package-lock.json
 LICENSE
-# Capturas y registros del servidor MCP de Playwright (ignorados por git con su propio .gitignore).
+# Capturas y registros del servidor MCP de Playwright (también en .gitignore).
 .playwright-mcp/
