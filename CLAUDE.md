@@ -6,7 +6,7 @@ App web de una sola página que genera escalas tonales de color: N pasos (3 a 30
 
 - `docs/decisiones.md`: qué está decidido. Si algo contradice una conversación o este archivo, prevalece ese documento.
 - `docs/plan.md`: los pasos, su estado y sus comprobaciones.
-- `docs/funcionalidades.md`: funcionalidades F1 a F26 con su criterio de aceptación.
+- `docs/funcionalidades.md`: funcionalidades F1 a F28 con su criterio de aceptación.
 - Según el paso: `docs/ux.md` (pantalla, estados, accesibilidad), `docs/stack.md` (stack, peso, publicación), `docs/semanticas.md`, `docs/nombres.md`.
 
 ## Estructura
@@ -44,7 +44,7 @@ App web de una sola página que genera escalas tonales de color: N pasos (3 a 30
 - Si ves una incongruencia (en el código, entre documentos o entre código y documentos), corrígela o dila en cuanto la veas.
 - Documentos, comentarios y commits en español, sin guiones largos. La interfaz de la app, en inglés (decisión 13).
 - Accesibilidad WCAG 2.2 AA (`docs/ux.md` §9 y §10).
-- Presupuesto de peso: 100 kB con gzip para todo el JavaScript y el CSS de la página (decisión 45; base de C2: 70,7 kB).
+- Presupuesto de peso: 105 kB con gzip para todo el JavaScript y el CSS de la página (decisiones 45 y 112; base de C2: 70,7 kB).
 - Variables CSS de la app con el prefijo `--cg-` (decisión 43).
 - Sin cookies y sin datos que salgan de la página (decisión 6), salvo la analítica de Vercel Web Analytics: mismo origen, sin cookies y la URL sin consulta ni fragmento (decisiones 104 a 106).
 

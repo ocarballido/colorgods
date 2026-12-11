@@ -144,6 +144,66 @@
     background: var(--cg-color-background-accent-strong-default);
   }
 
+  /* Muestras que se copian (F27): la tira recorta lo que sale, así que el anillo de foco va por dentro, en negro y con
+     un borde blanco debajo. No usa el color de foco del tema: entre los dos hay 21 a 1 y uno de ellos tiene al menos
+     4,5 a 1 con cualquier muestra, en claro, en oscuro y con colores forzados (las muestras no se adaptan; 1.4.11,
+     técnica C40). */
+  .swatch:focus-visible {
+    outline-color: var(--cg-color-black);
+    outline-offset: calc(-1 * var(--cg-border-width-200));
+    box-shadow: inset 0 0 0 calc(2 * var(--cg-border-width-200)) var(--cg-color-white);
+  }
+
+  /* Tooltip de las muestras y toast de "Color copied" (decisiones 113 y 114): tarjeta de la página por encima de la
+     cabecera fija (z-index 10), con una sombra para despegarla de las muestras. Ajustan su ancho al texto, sin pasar
+     del de la ventana (1.4.10). El tooltip va pegado a la muestra y su separación de 8 px es un relleno transparente
+     del lado de la muestra, que también recibe el puntero (data-side lo pone ScaleStrips). */
+  .swatch-tip,
+  .toast {
+    position: fixed;
+    z-index: 30;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--cg-space-400));
+  }
+  .swatch-tip {
+    padding-bottom: var(--cg-space-200);
+  }
+  .swatch-tip[data-side='below'] {
+    padding-top: var(--cg-space-200);
+    padding-bottom: 0;
+  }
+  .swatch-tip-card,
+  .toast {
+    border: var(--cg-border-width-100) solid var(--cg-color-border-neutral-default);
+    border-radius: var(--cg-radius-control);
+    background: var(--cg-color-background-neutral-default);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.16);
+  }
+  .swatch-tip-card {
+    display: flex;
+  }
+  /* El toast, centrado bajo la cabecera. Siempre está en la página (es la región viva); vacío, no se ve. Se muestra y
+     se oculta con la opacidad, no con display ni visibility, que lo sacarían del árbol de accesibilidad. Entra con
+     una transición y sale de golpe: al irse, el mensaje ya está vacío y se vería una caja sin texto. */
+  .toast {
+    top: calc(var(--cg-header-height) + var(--cg-space-400));
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: var(--cg-space-200);
+    padding: var(--cg-space-200) var(--cg-space-400);
+    translate: -50% calc(-1 * var(--cg-space-200));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toast-on {
+    translate: -50% 0;
+    opacity: 1;
+    transition:
+      opacity 200ms var(--cg-easing-standard),
+      translate 200ms var(--cg-easing-standard);
+  }
+
   /* Colores forzados: el deslizador vuelve al del sistema y la pestaña elegida se marca con un borde (ux.md §9). */
   @media (forced-colors: active) {
     .range {

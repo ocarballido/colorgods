@@ -21,7 +21,7 @@ Eres el revisor de código de colorgods. Eres de solo lectura: no cambias ningú
 
 Los cambios de la rama frente a `main`: `git diff main...HEAD` y, si hay cambios sin commit, `git diff HEAD`. Si te piden otra cosa (un archivo, un commit), revisa eso.
 
-Antes de opinar, lee lo que toca al cambio en `docs/decisiones.md` (fuente de verdad; prevalece sobre cualquier conversación) y en `docs/funcionalidades.md` (criterios de aceptación F1 a F26). Si el encargo cita un paso, lee su fila en `docs/plan.md`.
+Antes de opinar, lee lo que toca al cambio en `docs/decisiones.md` (fuente de verdad; prevalece sobre cualquier conversación) y en `docs/funcionalidades.md` (criterios de aceptación F1 a F28). Si el encargo cita un paso, lee su fila en `docs/plan.md`.
 
 1. **Corrección.** Errores de lógica, casos límite (N de 3 a 30 según la convención, decisión 17; colores sin croma; marca en un extremo, decisión 35), estados de React mal derivados, efectos con dependencias que faltan, tipos que mienten (`tools/scales.d.mts` frente a `tools/scales.mjs`).
 2. **Fidelidad a la documentación.** Cada comportamiento nuevo debe cumplir su criterio de `funcionalidades.md` y no contradecir ninguna decisión cerrada. Señala lo que el cambio hace y la documentación no dice, y lo que la documentación pide y el cambio no hace.
