@@ -3,7 +3,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseColor } from '../tools/scales.mjs';
-import { areaKey, hexToHsv, hsvToHex, hueKey, pointToHsv, valueText } from '../src/components/pickerData.ts';
+import {
+  areaKey,
+  hexToHsv,
+  hsvToHex,
+  hueKey,
+  pointToHsv,
+  restoreText,
+  valueText,
+} from '../src/components/pickerData.ts';
 
 const hex3 = () => {
   const all = [];
@@ -128,4 +136,15 @@ test('lo que dice el lector de pantalla de cada deslizador: su valor y el color 
   assert.equal(valueText('s', 0.7234, '#1877F2'), '72%, #1877F2');
   assert.equal(valueText('v', 1, '#FFFFFF'), '100%, #FFFFFF');
   assert.equal(valueText('h', 214.4, '#1877F2'), '214 degrees, #1877F2');
+});
+
+test('al cancelar o deshacer, el campo recupera su texto si es el de ese color, y si no, el hex (decisión 118)', () => {
+  // El mismo color escrito de otra forma: vuelve tal cual.
+  assert.equal(restoreText('rgb(24, 119, 242)', '#1877F2'), 'rgb(24, 119, 242)');
+  assert.equal(restoreText('#1877f2', '#1877F2'), '#1877f2');
+  assert.equal(restoreText('hsl(214 89% 52%)', parseColor('hsl(214 89% 52%)')), 'hsl(214 89% 52%)');
+  // Un texto no válido (el campo tenía un error) o el de otro color: vuelve el hex.
+  assert.equal(restoreText('#1877F', '#1877F2'), '#1877F2');
+  assert.equal(restoreText('', '#1877F2'), '#1877F2');
+  assert.equal(restoreText('#F71D2F', '#1877F2'), '#1877F2');
 });

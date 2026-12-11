@@ -97,9 +97,10 @@ export function SemanticPanel({ settings: s, dispatch, onBlur, result, list }: P
                     id={`role-${r}-color`}
                     label={`Color picker for ${r}`}
                     color={rs.color}
+                    text={rs.colorText}
                     typed={typed[r] ?? null}
                     describedBy={err ? `role-${r}-color-still` : `${r}-using`}
-                    onPick={(hex) => dispatch({ type: 'roleColor', role: r, text: hex })}
+                    onPick={(text) => dispatch({ type: 'roleColor', role: r, text })}
                   />
                 ) : (
                   <div

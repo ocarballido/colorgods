@@ -1,6 +1,7 @@
-// Selector de color de "Your color" (F28, decisión 115): conversión entre HSV y hex, el punto según el puntero y las
-// teclas del área de saturación y brillo. Puro, para probarlo con node --test.
-import { hexToRgb, hexs } from '../../tools/scales.mjs';
+// Selector de color de "Your color" y del color propio de un rol (F28, decisiones 115 y 118): conversión entre HSV y
+// hex, el punto según el puntero, las teclas del área de saturación y brillo y el texto al que vuelve el campo. Puro,
+// para probarlo con node --test.
+import { hexToRgb, hexs, parseColor } from '../../tools/scales.mjs';
 import { isShortcut } from './swatchData.ts';
 
 // Modelo HSV, el de Figma y Chrome: tono de 0 a 360 (360 es el mismo rojo que 0) y saturación y brillo de 0 a 1.
@@ -82,3 +83,7 @@ export function hueKey(e: Key, h: number): number | null {
 // no solo se leería en el campo.
 export const valueText = (axis: Axis | 'h', value: number, hex: string) =>
   `${axis === 'h' ? `${Math.round(value)} degrees` : `${Math.round(value * 100)}%`}, ${hex}`;
+
+// Al cancelar un arrastre o con "Revert", el campo vuelve a su texto (rgb(…), #1877f2) si es el de ese color; si no
+// (tenía un error), al hex.
+export const restoreText = (text: string, hex: string) => (parseColor(text) === hex ? text : hex);

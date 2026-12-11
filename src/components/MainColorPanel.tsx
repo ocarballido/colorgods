@@ -93,9 +93,10 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
           id="color"
           label="Color picker"
           color={s.color}
+          text={s.colorText}
           typed={typedColor}
           describedBy="color-using"
-          onPick={(hex) => dispatch({ type: 'color', text: hex })}
+          onPick={(text) => dispatch({ type: 'color', text })}
         />
         <p id="color-using" className={hintClass}>
           {colorErr ? `The result still uses ${s.color}.` : `Using ${s.color}`}

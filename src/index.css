@@ -144,12 +144,12 @@
     background: var(--cg-color-background-accent-strong-default);
   }
 
-  /* Selector de color de "Your color" (F28, decisiones 115 y 118). Área: el tono puro (prop style) bajo un degradado a blanco
-     hacia la izquierda y otro a negro hacia abajo, que dan el HSV exacto (los colores en hex se interpolan en sRGB),
-     también bajo el borde. El punto y el pulgar del tono son un anillo blanco con un borde negro, que se ven sobre
-     cualquier color (técnica C40). El área enseña el anillo de foco cuando lo tiene uno de sus deslizadores ocultos.
-     Con colores forzados conservan sus colores, como las muestras. touch-action: none, para que arrastrar con el dedo no
-     desplace la página ni el panel. Puntero de mano, como todo lo que se pulsa (decisión 100). */
+  /* Selector de color de "Your color" y de los roles (F28, decisiones 115 y 118). Área: el tono puro (prop style)
+     bajo un degradado a blanco hacia la izquierda y otro a negro hacia abajo, que dan el HSV exacto (los colores en hex
+     se interpolan en sRGB), también bajo el borde. El punto y el pulgar del tono son un anillo blanco con un borde
+     negro, que se ven sobre cualquier color (técnica C40). El área enseña el anillo de foco cuando lo tiene uno de sus
+     deslizadores ocultos. Con colores forzados conservan sus colores, como las muestras. touch-action: none, para que
+     arrastrar con el dedo no desplace la página ni el panel. Puntero de mano, como todo lo que se pulsa (decisión 100). */
   .picker-area {
     position: relative;
     cursor: pointer;
@@ -177,8 +177,8 @@
       inset 0 0 0 1px var(--cg-color-black);
     pointer-events: none;
   }
-  /* Barra de tono: deslizador nativo con la pista de colores. El degradado empieza y acaba a medio pulgar (10 px), donde
-     cae su centro en 0 y en 360, así el color bajo el pulgar es su tono. */
+  /* Barra de tono: deslizador nativo con la pista de colores. El degradado empieza y acaba a medio pulgar (10 px),
+     donde cae su centro en 0 y en 360, así el color bajo el pulgar es su tono. */
   .hue {
     appearance: none;
     height: 24px;
@@ -287,8 +287,8 @@
     .swatches {
       outline: 1px solid CanvasText;
     }
-    /* El selector de color y la muestra de "Your color" también conservan sus colores, así que el navegador no cambia
-       su borde ni su anillo de foco: se ponen los del sistema. */
+    /* El selector de color y su muestra, en "Your color" y en los roles, también conservan sus colores, así que el
+       navegador no cambia su borde ni su anillo de foco: se ponen los del sistema. */
     .picker-area {
       border-color: CanvasText;
     }

@@ -117,7 +117,8 @@ export const buttonClass = (primary?: boolean) =>
       : 'border-neutral-strong text-neutral-default hover:bg-neutral-hover active:bg-neutral-active aria-disabled:cursor-not-allowed aria-disabled:text-neutral-subtle aria-disabled:hover:bg-transparent'
   }`;
 
-// IconButton de ColorScaleUI: 40 × 40 px, sin fondo en reposo.
+// IconButton de ColorScaleUI: 8 px alrededor del icono (40 × 40 px con uno de 24, 36 × 36 con el del cuentagotas, de
+// 20), sin fondo en reposo.
 export const iconButtonClass =
   'rounded-control p-200 text-neutral-default hover:bg-neutral-hover active:bg-neutral-active';
 
