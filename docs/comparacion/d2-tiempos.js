@@ -1,6 +1,7 @@
-// Tiempos del selector de color (paso D2, decisión 115), comparados con main. Se ejecuta con browser_run_code de
-// Playwright (servidor MCP), con dist/ de la rama en http://localhost:4310 y el de main en http://localhost:4311, los dos
-// servidos con las cabeceras de vercel.json, y una variante sin startTransition en http://localhost:4312. Eventos de
+// Tiempos del selector de color (paso D2, decisiones 115 y 118), comparados con main. Se ejecuta con
+// browser_run_code_unsafe de Playwright (servidor MCP, parámetro filename), con dist/ de la rama en
+// http://localhost:4310 y el de main en http://localhost:4311, los dos servidos con las cabeceras de vercel.json, y una
+// variante sin startTransition en http://localhost:4312. Eventos de
 // verdad por CDP; los tiempos van desde que se atiende el evento (escucha en captura en window) o desde su timeStamp
 // (sufijo Ts: incluye la espera en la cola) hasta el commit de React que cambia el DOM (MutationObserver), sin diseño ni
 // pintura, como en la decisión 113. Caso: 30 pasos, Radix y los cuatro roles (360 muestras), con la CPU a ×1 y a ×4, en
@@ -146,7 +147,7 @@ async (page) => {
         punto: median(c('thumb')),
         puntoTs: median(c('thumbTs')),
         puntoTsP95: p95(c('thumbTs')),
-        puntoTsMax: Math.max(...c('thumbTs').filter((x) => x != null)).toFixed(1),
+        puntoTsMax: +Math.max(...c('thumbTs').filter((x) => x != null)).toFixed(1),
         recalculosDurante: during,
         hastaElFinal: settle,
       },

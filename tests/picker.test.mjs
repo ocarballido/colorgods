@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseColor } from '../tools/scales.mjs';
-import { areaKey, hexToHsv, hsvToHex, pointToHsv, valueText } from '../src/components/pickerData.ts';
+import { areaKey, hexToHsv, hsvToHex, hueKey, pointToHsv, valueText } from '../src/components/pickerData.ts';
 
 const hex3 = () => {
   const all = [];
@@ -97,6 +97,17 @@ test('teclado del área: desde un punto del ratón, la flecha va al siguiente en
   assert.equal(areaKey('ArrowRight', false, { h: 0, s: 1, v: 0.5 }, 's').hsv.s, 1);
   assert.equal(areaKey('ArrowDown', true, { h: 0, s: 1, v: 0.05 }, 'v').hsv.v, 0);
   assert.equal(areaKey('PageUp', false, { h: 0, s: 1, v: 0.95 }, 'v').hsv.v, 1);
+});
+
+test('teclado de la barra de tono: con Mayús, las flechas mueven 10 grados, como en el área, sin salir de 0 a 360', () => {
+  assert.equal(hueKey('ArrowRight', true, 213.85), 224);
+  assert.equal(hueKey('ArrowUp', true, 214), 224);
+  assert.equal(hueKey('ArrowLeft', true, 214), 204);
+  assert.equal(hueKey('ArrowDown', true, 5), 0);
+  assert.equal(hueKey('ArrowRight', true, 355), 360);
+  // Sin Mayús, o con otra tecla, lo lleva el deslizador nativo.
+  assert.equal(hueKey('ArrowRight', false, 214), null);
+  assert.equal(hueKey('PageUp', true, 214), null);
 });
 
 test('lo que dice el lector de pantalla de cada deslizador', () => {

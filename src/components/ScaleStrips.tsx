@@ -21,7 +21,7 @@ import type { NamedStep, Scales } from '../../tools/scales.mjs';
 import { useCopy } from '../useCopy';
 import { useOverflows } from '../useOverflows';
 import { Check } from './icons';
-import { BLACK, WHITE, contrastWith, ratioText, type Scale } from './scaleData';
+import { BLACK, WHITE, contrastWith, inkClass, ratioText, type Scale } from './scaleData';
 import { copiedText, isShortcut, nextSwatch, swatchInfo } from './swatchData';
 
 type Info = ReturnType<typeof swatchInfo>;
@@ -106,9 +106,9 @@ function SwatchStrip({ scale, info, mobile }: { scale: Scale; info: Info[]; mobi
           onKeyDown={(e) => onKeyDown(e, k)}
           className={`swatch flex items-center justify-center ${
             mobile
-              ? `h-[48px] min-w-0 flex-col gap-[2px] overflow-hidden px-050 text-caption-default leading-snug font-600 tracking-[1.2px] ${
-                  info[k].dark ? 'text-[var(--cg-color-black)]' : 'text-[var(--cg-color-white)]'
-                }`
+              ? `h-[48px] min-w-0 flex-col gap-[2px] overflow-hidden px-050 text-caption-default leading-snug font-600 tracking-[1.2px] ${inkClass(
+                  info[k].dark,
+                )}`
               : 'flex-1'
           }`}
           style={swatchStyle(s)}

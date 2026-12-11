@@ -63,6 +63,15 @@ export function areaKey(key: string, shift: boolean, hsv: Hsv, axis: Axis): { ax
   return { axis: to, hsv: { ...hsv, [to]: clamp((Math.round(hsv[to] * 100) + delta) / 100) } };
 }
 
+// Barra de tono: con Mayús, las flechas mueven 10 grados, como en el área. null: sin Mayús o con otra tecla, que lleva
+// el deslizador nativo.
+export function hueKey(key: string, shift: boolean, h: number): number | null {
+  const d = shift
+    ? ({ ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 } as Record<string, number>)[key]
+    : 0;
+  return d ? Math.min(360, Math.max(0, Math.round(h) + d)) : null;
+}
+
 // Valor de cada deslizador para el lector de pantalla (aria-valuetext).
 export const valueText = (axis: Axis | 'h', value: number) =>
   axis === 'h' ? `${Math.round(value)} degrees` : `${Math.round(value * 100)}%`;

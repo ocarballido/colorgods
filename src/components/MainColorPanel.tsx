@@ -20,7 +20,7 @@ import {
 import { ChromaChart } from './ChromaChart';
 import { ColorPicker } from './ColorPicker';
 import { ChevronDown } from './icons';
-import { BLACK, WHITE, contrastWith } from './scaleData';
+import { BLACK, WHITE, contrastWith, inkClass } from './scaleData';
 import { Button, Callout, Checkbox, Select, TextField, hintClass, labelClass } from './ui';
 
 const RADIX_NOTE =
@@ -54,13 +54,12 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
   const [picking, setPicking] = useState(false);
   const [typedColor, setTypedColor] = useState<{ hex: string } | null>(null);
   const swatch = useRef<HTMLButtonElement>(null);
+  // Al cerrar, el foco va a la muestra aunque estuviera en el selector, que se oculta (también con un clic en Safari,
+  // que no da el foco al botón pulsado).
   const closePicker = () => {
     swatch.current?.focus();
     setPicking(false);
   };
-  // La flecha de la muestra, en negro o en blanco, el que más contraste tenga con el color (como los nombres de los
-  // pasos en móvil, decisión 60).
-  const dark = contrastWith(s.color, BLACK) >= contrastWith(s.color, WHITE);
 
   const fill = (multiple: boolean) => {
     dispatch({ type: 'fill', multiple });
@@ -101,38 +100,46 @@ export function MainColorPanel({ settings: s, dispatch, onBlur, result, suggeste
             onBlur={() => onBlur('name')}
           />
         </div>
-        {/* Con colores forzados conserva su color y lleva el borde del sistema, como las muestras de las tiras. */}
-        <button
-          ref={swatch}
-          type="button"
-          aria-label="Color picker"
-          aria-expanded={picking}
-          aria-controls="color-picker"
-          aria-describedby="color-using"
-          onClick={() => setPicking(!picking)}
+        {/* Escape, con el foco en la muestra abierta o en el selector, cierra el selector y no el panel de ajustes de una
+            columna (<dialog>). La envoltura no tiene caja (contents): la muestra y el selector siguen en la columna. */}
+        {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+        <div
+          className="contents"
           onKeyDown={(e) => {
-            // Abierto, Escape cierra el selector y no el panel de ajustes de una columna (<dialog>).
             if (!picking || e.key !== 'Escape') return;
             e.preventDefault();
             e.stopPropagation();
-            setPicking(false);
+            closePicker();
           }}
-          className="flex h-[56px] items-center justify-end rounded-control border border-neutral-default px-300 forced-color-adjust-none forced-colors:border-[CanvasText]"
-          style={{ background: s.color }}
         >
-          <ChevronDown
-            size={24}
-            className={`${dark ? 'text-[var(--cg-color-black)]' : 'text-[var(--cg-color-white)]'} ${picking ? 'rotate-180' : ''}`}
+          {/* Con colores forzados conserva su color y lleva el borde del sistema, como las muestras de las tiras. La
+              flecha va en negro o en blanco, el que más contraste tenga (decisión 60). */}
+          <button
+            ref={swatch}
+            id="color-swatch"
+            type="button"
+            aria-label="Color picker"
+            aria-expanded={picking}
+            aria-controls="color-picker"
+            aria-describedby="color-using"
+            onClick={() => (picking ? closePicker() : setPicking(true))}
+            className="picker-swatch flex h-[56px] items-center justify-end rounded-control border border-neutral-default px-300 forced-color-adjust-none forced-colors:border-[CanvasText]"
+            style={{ background: s.color }}
+          >
+            <ChevronDown
+              size={24}
+              className={`${inkClass(contrastWith(s.color, BLACK) >= contrastWith(s.color, WHITE))} ${picking ? 'rotate-180' : ''}`}
+            />
+          </button>
+          <ColorPicker
+            id="color-picker"
+            labelledBy="color-swatch"
+            hidden={!picking}
+            color={s.color}
+            typed={typedColor}
+            onPick={(hex) => startTransition(() => dispatch({ type: 'color', text: hex }))}
           />
-        </button>
-        <ColorPicker
-          id="color-picker"
-          hidden={!picking}
-          color={s.color}
-          typed={typedColor}
-          onPick={(hex) => startTransition(() => dispatch({ type: 'color', text: hex }))}
-          onClose={closePicker}
-        />
+        </div>
         <p id="color-using" className={hintClass}>
           {colorErr ? `The result still uses ${s.color}.` : `Using ${s.color}`}
         </p>
